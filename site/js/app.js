@@ -87,7 +87,7 @@ function renderLibrary() {
     <header class="lib-head">
       <img class="logo" src="/img/logo.png" alt="" width="96" height="96">
       <div>
-        <h1>DayaWeb Listen</h1>
+        <h1><a class="brand" href="https://www.dayaweb.org/">DayaWeb</a> Listen</h1>
         <p class="lede">Public-domain books, papers and articles read aloud. No sign-up required. Hassle-free.</p>
         <div class="install-row" id="install"></div>
       </div>
@@ -104,7 +104,6 @@ function renderLibrary() {
     <footer class="site-foot">
       <p>Every book here is in the public domain. Narration is AI-generated.</p>
       <p>Your listening progress is kept only on this device. There are no accounts and no cookies.</p>
-      <p><a href="https://dayaweb.org/">dayaweb.org</a></p>
     </footer>`;
   renderInstall();
   refreshContinue();
