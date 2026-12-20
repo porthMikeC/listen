@@ -3,6 +3,9 @@ node_modules/
 .wrangler/
 .dev.vars
 
+# Encoded audio before upload
+out/
+
 # Local test book (placeholder audio, preview badge)
 dev/
 

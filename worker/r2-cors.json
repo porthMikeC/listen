@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "allowed": {
+        "origins": ["https://listen.dayaweb.org", "http://localhost:8130"],
+        "methods": ["GET", "HEAD"],
+        "headers": ["Range"]
+      },
+      "exposeHeaders": ["Content-Length", "Content-Range", "Accept-Ranges", "Content-Type"],
+      "maxAgeSeconds": 86400
+    }
+  ]
+}

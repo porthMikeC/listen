@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>The New State</title>
+    <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    <atom:link href="https://listen.dayaweb.org/feeds/the-new-state.xml" rel="self" type="application/rss+xml"/>
+    <language>en</language>
+    <copyright>Text: public domain. First published in 1918. Mary Parker Follett died in 1933. This text is in the public domain.</copyright>
+    <description>Group organization the solution of popular government. Follett argues that democracy grows from people thinking and deciding together in groups, starting in the neighbourhood, rather than from crowds, parties or majorities.
+
+Public domain: First published in 1918. Mary Parker Follett died in 1933. This text is in the public domain.
+
+Narration: AI-generated. The voice is synthetic, not a human reader.
+
+Free from Listen (listen.dayaweb.org). No sign-up.</description>
+    <itunes:summary>Group organization the solution of popular government. Follett argues that democracy grows from people thinking and deciding together in groups, starting in the neighbourhood, rather than from crowds, parties or majorities.
+
+Public domain: First published in 1918. Mary Parker Follett died in 1933. This text is in the public domain.
+
+Narration: AI-generated. The voice is synthetic, not a human reader.
+
+Free from Listen (listen.dayaweb.org). No sign-up.</itunes:summary>
+    <itunes:author>Mary Parker Follett</itunes:author>
+    <itunes:type>serial</itunes:type>
+    <itunes:image href="https://audio.dayaweb.org/covers/the-new-state.png"/>
+    <image><url>https://audio.dayaweb.org/covers/the-new-state.png</url><title>The New State</title><link>https://listen.dayaweb.org/#/book/the-new-state</link></image>
+    <itunes:category text="Arts"><itunes:category text="Books"/></itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:owner><itunes:name>Dayaweb</itunes:name></itunes:owner>
+    <generator>Listen feed builder</generator>
+    <item>
+      <title>Introduction</title>
+      <itunes:title>Introduction</itunes:title>
+      <itunes:episode>1</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Introduction. Introduction. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/0</guid>
+      <pubDate>Sun, 20 Dec 2026 00:01:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/00.mp3" length="11575906" type="audio/mpeg"/>
+      <itunes:duration>1436</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 1: The Group and the New Psychology</title>
+      <itunes:title>Chapter 1: The Group and the New Psychology</itunes:title>
+      <itunes:episode>2</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 1 (Part 1: The Group Principle). The Group and the New Psychology. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/1</guid>
+      <pubDate>Sun, 20 Dec 2026 00:02:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/01.mp3" length="4362170" type="audio/mpeg"/>
+      <itunes:duration>534</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 2: The Group Process: The Collective Idea</title>
+      <itunes:title>Chapter 2: The Group Process: The Collective Idea</itunes:title>
+      <itunes:episode>3</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 2 (Part 1: The Group Principle). The Group Process: The Collective Idea. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/2</guid>
+      <pubDate>Sun, 20 Dec 2026 00:03:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/02.mp3" length="7427280" type="audio/mpeg"/>
+      <itunes:duration>917</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 3: The Group Process: The Collective Idea (Continued)</title>
+      <itunes:title>Chapter 3: The Group Process: The Collective Idea (Continued)</itunes:title>
+      <itunes:episode>4</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 3 (Part 1: The Group Principle). The Group Process: The Collective Idea (Continued). Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/3</guid>
+      <pubDate>Sun, 20 Dec 2026 00:04:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/03.mp3" length="9075305" type="audio/mpeg"/>
+      <itunes:duration>1123</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 4: The Group Process: The Collective Feeling</title>
+      <itunes:title>Chapter 4: The Group Process: The Collective Feeling</itunes:title>
+      <itunes:episode>5</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 4 (Part 1: The Group Principle). The Group Process: The Collective Feeling. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/4</guid>
+      <pubDate>Sun, 20 Dec 2026 00:05:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/04.mp3" length="3776618" type="audio/mpeg"/>
+      <itunes:duration>461</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 5: The Group Process: The Collective Will</title>
+      <itunes:title>Chapter 5: The Group Process: The Collective Will</itunes:title>
+      <itunes:episode>6</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 5 (Part 1: The Group Principle). The Group Process: The Collective Will. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/5</guid>
+      <pubDate>Sun, 20 Dec 2026 00:06:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/05.mp3" length="1217660" type="audio/mpeg"/>
+      <itunes:duration>141</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 6: The Unity of the Social Process</title>
+      <itunes:title>Chapter 6: The Unity of the Social Process</itunes:title>
+      <itunes:episode>7</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 6 (Part 1: The Group Principle). The Unity of the Social Process. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/6</guid>
+      <pubDate>Sun, 20 Dec 2026 00:07:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/06.mp3" length="8622218" type="audio/mpeg"/>
+      <itunes:duration>1067</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 7: The Individual</title>
+      <itunes:title>Chapter 7: The Individual</itunes:title>
+      <itunes:episode>8</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 7 (Part 1: The Group Principle). The Individual. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/7</guid>
+      <pubDate>Sun, 20 Dec 2026 00:08:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/07.mp3" length="7786492" type="audio/mpeg"/>
+      <itunes:duration>962</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 8: Who Is the Free Man?</title>
+      <itunes:title>Chapter 8: Who Is the Free Man?</itunes:title>
+      <itunes:episode>9</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 8 (Part 1: The Group Principle). Who Is the Free Man?. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/8</guid>
+      <pubDate>Sun, 20 Dec 2026 00:09:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/08.mp3" length="3105146" type="audio/mpeg"/>
+      <itunes:duration>377</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 9: The New Individualism</title>
+      <itunes:title>Chapter 9: The New Individualism</itunes:title>
+      <itunes:episode>10</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 9 (Part 1: The Group Principle). The New Individualism. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/9</guid>
+      <pubDate>Sun, 20 Dec 2026 00:10:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/09.mp3" length="1563923" type="audio/mpeg"/>
+      <itunes:duration>184</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 11: The Self-and-Others Illusion</title>
+      <itunes:title>Chapter 11: The Self-and-Others Illusion</itunes:title>
+      <itunes:episode>11</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 11 (Part 1: The Group Principle). The Self-and-Others Illusion. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/11</guid>
+      <pubDate>Sun, 20 Dec 2026 00:11:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/11.mp3" length="5254720" type="audio/mpeg"/>
+      <itunes:duration>646</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 12: The Crowd Fallacy</title>
+      <itunes:title>Chapter 12: The Crowd Fallacy</itunes:title>
+      <itunes:episode>12</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 12 (Part 1: The Group Principle). The Crowd Fallacy. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/12</guid>
+      <pubDate>Sun, 20 Dec 2026 00:12:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/12.mp3" length="6499391" type="audio/mpeg"/>
+      <itunes:duration>801</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 13: The Secret of Progress</title>
+      <itunes:title>Chapter 13: The Secret of Progress</itunes:title>
+      <itunes:episode>13</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 13 (Part 1: The Group Principle). The Secret of Progress. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/13</guid>
+      <pubDate>Sun, 20 Dec 2026 00:13:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/13.mp3" length="10160301" type="audio/mpeg"/>
+      <itunes:duration>1259</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 14: The Group Principle at Work</title>
+      <itunes:title>Chapter 14: The Group Principle at Work</itunes:title>
+      <itunes:episode>14</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 14 (Part 1: The Group Principle). The Group Principle at Work. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/14</guid>
+      <pubDate>Sun, 20 Dec 2026 00:14:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/14.mp3" length="14583568" type="audio/mpeg"/>
+      <itunes:duration>1812</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 15: From Contract to Community</title>
+      <itunes:title>Chapter 15: From Contract to Community</itunes:title>
+      <itunes:episode>15</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 15 (Part 1: The Group Principle). From Contract to Community. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/15</guid>
+      <pubDate>Sun, 20 Dec 2026 00:15:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/15.mp3" length="9551756" type="audio/mpeg"/>
+      <itunes:duration>1183</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 16: Democracy Not “Liberty” and “Equality”: Our Political Dualism</title>
+      <itunes:title>Chapter 16: Democracy Not “Liberty” and “Equality”: Our Political Dualism</itunes:title>
+      <itunes:episode>16</itunes:episode>
+      <itunes:season>2</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 16 (Part 2: The Traditional Democracy). Democracy Not “Liberty” and “Equality”: Our Political Dualism. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/16</guid>
+      <pubDate>Sun, 20 Dec 2026 00:16:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/16.mp3" length="4218081" type="audio/mpeg"/>
+      <itunes:duration>516</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 17: Democracy Not the Majority: Our Political Fallacy</title>
+      <itunes:title>Chapter 17: Democracy Not the Majority: Our Political Fallacy</itunes:title>
+      <itunes:episode>17</itunes:episode>
+      <itunes:season>2</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 17 (Part 2: The Traditional Democracy). Democracy Not the Majority: Our Political Fallacy. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/17</guid>
+      <pubDate>Sun, 20 Dec 2026 00:17:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/17.mp3" length="4919956" type="audio/mpeg"/>
+      <itunes:duration>604</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 18: Democracy Not the Crowd: Our Popular Delusion</title>
+      <itunes:title>Chapter 18: Democracy Not the Crowd: Our Popular Delusion</itunes:title>
+      <itunes:episode>18</itunes:episode>
+      <itunes:season>2</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 18 (Part 2: The Traditional Democracy). Democracy Not the Crowd: Our Popular Delusion. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/18</guid>
+      <pubDate>Sun, 20 Dec 2026 00:18:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/18.mp3" length="6361702" type="audio/mpeg"/>
+      <itunes:duration>784</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 19: The True Democracy</title>
+      <itunes:title>Chapter 19: The True Democracy</itunes:title>
+      <itunes:episode>19</itunes:episode>
+      <itunes:season>2</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 19 (Part 2: The Traditional Democracy). The True Democracy. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/19</guid>
+      <pubDate>Sun, 20 Dec 2026 00:19:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/19.mp3" length="5533489" type="audio/mpeg"/>
+      <itunes:duration>681</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 20: The Growth of Democracy in America</title>
+      <itunes:title>Chapter 20: The Growth of Democracy in America</itunes:title>
+      <itunes:episode>20</itunes:episode>
+      <itunes:season>2</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 20 (Part 2: The Traditional Democracy). The Growth of Democracy in America. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/20</guid>
+      <pubDate>Sun, 20 Dec 2026 00:20:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/20.mp3" length="10044956" type="audio/mpeg"/>
+      <itunes:duration>1245</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 21: After Direct Government—What?</title>
+      <itunes:title>Chapter 21: After Direct Government—What?</itunes:title>
+      <itunes:episode>21</itunes:episode>
+      <itunes:season>2</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 21 (Part 2: The Traditional Democracy). After Direct Government—What?. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/21</guid>
+      <pubDate>Sun, 20 Dec 2026 00:21:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/21.mp3" length="10509766" type="audio/mpeg"/>
+      <itunes:duration>1303</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 22: Neighborhood Needs the Basis of Politics</title>
+      <itunes:title>Chapter 22: Neighborhood Needs the Basis of Politics</itunes:title>
+      <itunes:episode>22</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 22 (Part 3: Group Organization Democracy’s Method). Neighborhood Needs the Basis of Politics. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/22</guid>
+      <pubDate>Sun, 20 Dec 2026 00:22:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/22.mp3" length="12929298" type="audio/mpeg"/>
+      <itunes:duration>1605</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 23: An Integrated Neighborhood</title>
+      <itunes:title>Chapter 23: An Integrated Neighborhood</itunes:title>
+      <itunes:episode>23</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 23 (Part 3: Group Organization Democracy’s Method). An Integrated Neighborhood. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/23</guid>
+      <pubDate>Sun, 20 Dec 2026 00:23:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/23.mp3" length="10072533" type="audio/mpeg"/>
+      <itunes:duration>1248</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 24: Neighborhood Organization vs. Party Organization (The Will of the People)</title>
+      <itunes:title>Chapter 24: Neighborhood Organization vs. Party Organization (The Will of the People)</itunes:title>
+      <itunes:episode>24</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 24 (Part 3: Group Organization Democracy’s Method). Neighborhood Organization vs. Party Organization. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/24</guid>
+      <pubDate>Sun, 20 Dec 2026 00:24:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/24.mp3" length="9993770" type="audio/mpeg"/>
+      <itunes:duration>1238</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 25: Neighborhood Organization vs. Party Organization (Leaders or Bosses?)</title>
+      <itunes:title>Chapter 25: Neighborhood Organization vs. Party Organization (Leaders or Bosses?)</itunes:title>
+      <itunes:episode>25</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 25 (Part 3: Group Organization Democracy’s Method). Neighborhood Organization vs. Party Organization. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/25</guid>
+      <pubDate>Sun, 20 Dec 2026 00:25:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/25.mp3" length="4451840" type="audio/mpeg"/>
+      <itunes:duration>545</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 26: Neighborhood Organization vs. Party Organization (A Responsible Neighborhood)</title>
+      <itunes:title>Chapter 26: Neighborhood Organization vs. Party Organization (A Responsible Neighborhood)</itunes:title>
+      <itunes:episode>26</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 26 (Part 3: Group Organization Democracy’s Method). Neighborhood Organization vs. Party Organization. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/26</guid>
+      <pubDate>Sun, 20 Dec 2026 00:26:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/26.mp3" length="10751739" type="audio/mpeg"/>
+      <itunes:duration>1333</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 27: From Neighborhood to Nation: The Unifying State</title>
+      <itunes:title>Chapter 27: From Neighborhood to Nation: The Unifying State</itunes:title>
+      <itunes:episode>27</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 27 (Part 3: Group Organization Democracy’s Method). From Neighborhood to Nation: The Unifying State. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/27</guid>
+      <pubDate>Sun, 20 Dec 2026 00:27:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/27.mp3" length="10905129" type="audio/mpeg"/>
+      <itunes:duration>1352</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 28: Political Pluralism</title>
+      <itunes:title>Chapter 28: Political Pluralism</itunes:title>
+      <itunes:episode>28</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 28 (Part 3: Group Organization Democracy’s Method). Political Pluralism. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/28</guid>
+      <pubDate>Sun, 20 Dec 2026 00:28:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/28.mp3" length="10195197" type="audio/mpeg"/>
+      <itunes:duration>1263</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 29: Political Pluralism and Sovereignty</title>
+      <itunes:title>Chapter 29: Political Pluralism and Sovereignty</itunes:title>
+      <itunes:episode>29</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 29 (Part 3: Group Organization Democracy’s Method). Political Pluralism and Sovereignty. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/29</guid>
+      <pubDate>Sun, 20 Dec 2026 00:29:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/29.mp3" length="13777333" type="audio/mpeg"/>
+      <itunes:duration>1711</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 30: Political Pluralism and Functionalism (The Service State vs. the “Sovereign State”)</title>
+      <itunes:title>Chapter 30: Political Pluralism and Functionalism (The Service State vs. the “Sovereign State”)</itunes:title>
+      <itunes:episode>30</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 30 (Part 3: Group Organization Democracy’s Method). Political Pluralism and Functionalism. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/30</guid>
+      <pubDate>Sun, 20 Dec 2026 00:30:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/30.mp3" length="6781952" type="audio/mpeg"/>
+      <itunes:duration>837</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 31: Political Pluralism and the True Federal State</title>
+      <itunes:title>Chapter 31: Political Pluralism and the True Federal State</itunes:title>
+      <itunes:episode>31</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 31 (Part 3: Group Organization Democracy’s Method). Political Pluralism and the True Federal State. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/31</guid>
+      <pubDate>Sun, 20 Dec 2026 00:31:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/31.mp3" length="13117595" type="audio/mpeg"/>
+      <itunes:duration>1629</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 32: Political Pluralism (Concluded)</title>
+      <itunes:title>Chapter 32: Political Pluralism (Concluded)</itunes:title>
+      <itunes:episode>32</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 32 (Part 3: Group Organization Democracy’s Method). Political Pluralism (Concluded). Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/32</guid>
+      <pubDate>Sun, 20 Dec 2026 00:32:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/32.mp3" length="7499164" type="audio/mpeg"/>
+      <itunes:duration>926</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 33: Increasing Recognition of the Occupational Group</title>
+      <itunes:title>Chapter 33: Increasing Recognition of the Occupational Group</itunes:title>
+      <itunes:episode>33</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 33 (Part 3: Group Organization Democracy’s Method). Increasing Recognition of the Occupational Group. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/33</guid>
+      <pubDate>Sun, 20 Dec 2026 00:33:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/33.mp3" length="9392745" type="audio/mpeg"/>
+      <itunes:duration>1163</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 34: The Moral State and Creative Citizenship</title>
+      <itunes:title>Chapter 34: The Moral State and Creative Citizenship</itunes:title>
+      <itunes:episode>34</itunes:episode>
+      <itunes:season>4</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 34 (Part 4: The Dual Aspect of the Group). The Moral State and Creative Citizenship. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/34</guid>
+      <pubDate>Sun, 20 Dec 2026 00:34:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/34.mp3" length="9776214" type="audio/mpeg"/>
+      <itunes:duration>1211</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Chapter 35: The World State</title>
+      <itunes:title>Chapter 35: The World State</itunes:title>
+      <itunes:episode>35</itunes:episode>
+      <itunes:season>4</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Chapter 35 (Part 4: The Dual Aspect of the Group). The World State. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/35</guid>
+      <pubDate>Sun, 20 Dec 2026 00:35:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/35.mp3" length="15076121" type="audio/mpeg"/>
+      <itunes:duration>1874</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Appendix: The Training for the New Democracy</title>
+      <itunes:title>Appendix: The Training for the New Democracy</itunes:title>
+      <itunes:episode>36</itunes:episode>
+      <itunes:season>4</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Appendix. The Training for the New Democracy. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/36</guid>
+      <pubDate>Sun, 20 Dec 2026 00:36:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/36.mp3" length="11290890" type="audio/mpeg"/>
+      <itunes:duration>1400</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+    <item>
+      <title>Endnotes</title>
+      <itunes:title>Endnotes</itunes:title>
+      <itunes:episode>37</itunes:episode>
+      <itunes:season>4</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>The New State, Endnotes. Endnotes. Read by an AI voice.</description>
+      <guid isPermaLink="false">listen.dayaweb.org/the-new-state/37</guid>
+      <pubDate>Sun, 20 Dec 2026 00:37:00 GMT</pubDate>
+      <enclosure url="https://audio.dayaweb.org/the-new-state/37.mp3" length="19524859" type="audio/mpeg"/>
+      <itunes:duration>2430</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://listen.dayaweb.org/#/book/the-new-state</link>
+    </item>
+  </channel>
+</rss>

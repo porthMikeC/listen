@@ -4,5 +4,387 @@
     "audioBase": "https://audio.dayaweb.org/",
     "statsBase": null
   },
-  "books": []
+  "books": [
+    {
+      "slug": "the-new-state",
+      "title": "The New State",
+      "author": "Mary Parker Follett",
+      "year": 1918,
+      "badge": "covers/the-new-state.png",
+      "description": "Group organization the solution of popular government. Follett argues that democracy grows from people thinking and deciding together in groups, starting in the neighbourhood, rather than from crowds, parties or majorities.",
+      "sourceLabel": "1918 edition",
+      "rights": "First published in 1918. Mary Parker Follett died in 1933. This text is in the public domain.",
+      "narration": "AI-generated",
+      "added": "2026-12-20",
+      "parts": [
+        {
+          "id": 1,
+          "title": "The Group Principle"
+        },
+        {
+          "id": 2,
+          "title": "The Traditional Democracy"
+        },
+        {
+          "id": 3,
+          "title": "Group Organization Democracy’s Method"
+        },
+        {
+          "id": 4,
+          "title": "The Dual Aspect of the Group"
+        }
+      ],
+      "chapters": [
+        {
+          "number": 0,
+          "part": null,
+          "title": "Introduction",
+          "file": "the-new-state/00.mp3",
+          "duration": 1436,
+          "bytes": 11575906,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 1,
+          "part": 1,
+          "title": "The Group and the New Psychology",
+          "file": "the-new-state/01.mp3",
+          "duration": 534,
+          "bytes": 4362170,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 2,
+          "part": 1,
+          "title": "The Group Process: The Collective Idea",
+          "file": "the-new-state/02.mp3",
+          "duration": 917,
+          "bytes": 7427280,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 3,
+          "part": 1,
+          "title": "The Group Process: The Collective Idea (Continued)",
+          "file": "the-new-state/03.mp3",
+          "duration": 1123,
+          "bytes": 9075305,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 4,
+          "part": 1,
+          "title": "The Group Process: The Collective Feeling",
+          "file": "the-new-state/04.mp3",
+          "duration": 461,
+          "bytes": 3776618,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 5,
+          "part": 1,
+          "title": "The Group Process: The Collective Will",
+          "file": "the-new-state/05.mp3",
+          "duration": 141,
+          "bytes": 1217660,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 6,
+          "part": 1,
+          "title": "The Unity of the Social Process",
+          "file": "the-new-state/06.mp3",
+          "duration": 1067,
+          "bytes": 8622218,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 7,
+          "part": 1,
+          "title": "The Individual",
+          "file": "the-new-state/07.mp3",
+          "duration": 962,
+          "bytes": 7786492,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 8,
+          "part": 1,
+          "title": "Who Is the Free Man?",
+          "file": "the-new-state/08.mp3",
+          "duration": 377,
+          "bytes": 3105146,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 9,
+          "part": 1,
+          "title": "The New Individualism",
+          "file": "the-new-state/09.mp3",
+          "duration": 184,
+          "bytes": 1563923,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 10,
+          "part": 1,
+          "title": "Society",
+          "file": null,
+          "duration": 0,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 11,
+          "part": 1,
+          "title": "The Self-and-Others Illusion",
+          "file": "the-new-state/11.mp3",
+          "duration": 646,
+          "bytes": 5254720,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 12,
+          "part": 1,
+          "title": "The Crowd Fallacy",
+          "file": "the-new-state/12.mp3",
+          "duration": 801,
+          "bytes": 6499391,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 13,
+          "part": 1,
+          "title": "The Secret of Progress",
+          "file": "the-new-state/13.mp3",
+          "duration": 1259,
+          "bytes": 10160301,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 14,
+          "part": 1,
+          "title": "The Group Principle at Work",
+          "file": "the-new-state/14.mp3",
+          "duration": 1812,
+          "bytes": 14583568,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 15,
+          "part": 1,
+          "title": "From Contract to Community",
+          "file": "the-new-state/15.mp3",
+          "duration": 1183,
+          "bytes": 9551756,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 16,
+          "part": 2,
+          "title": "Democracy Not “Liberty” and “Equality”: Our Political Dualism",
+          "file": "the-new-state/16.mp3",
+          "duration": 516,
+          "bytes": 4218081,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 17,
+          "part": 2,
+          "title": "Democracy Not the Majority: Our Political Fallacy",
+          "file": "the-new-state/17.mp3",
+          "duration": 604,
+          "bytes": 4919956,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 18,
+          "part": 2,
+          "title": "Democracy Not the Crowd: Our Popular Delusion",
+          "file": "the-new-state/18.mp3",
+          "duration": 784,
+          "bytes": 6361702,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 19,
+          "part": 2,
+          "title": "The True Democracy",
+          "file": "the-new-state/19.mp3",
+          "duration": 681,
+          "bytes": 5533489,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 20,
+          "part": 2,
+          "title": "The Growth of Democracy in America",
+          "file": "the-new-state/20.mp3",
+          "duration": 1245,
+          "bytes": 10044956,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 21,
+          "part": 2,
+          "title": "After Direct Government—What?",
+          "file": "the-new-state/21.mp3",
+          "duration": 1303,
+          "bytes": 10509766,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 22,
+          "part": 3,
+          "title": "Neighborhood Needs the Basis of Politics",
+          "file": "the-new-state/22.mp3",
+          "duration": 1605,
+          "bytes": 12929298,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 23,
+          "part": 3,
+          "title": "An Integrated Neighborhood",
+          "file": "the-new-state/23.mp3",
+          "duration": 1248,
+          "bytes": 10072533,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 24,
+          "part": 3,
+          "title": "Neighborhood Organization vs. Party Organization",
+          "subtitle": "The Will of the People",
+          "file": "the-new-state/24.mp3",
+          "duration": 1238,
+          "bytes": 9993770,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 25,
+          "part": 3,
+          "title": "Neighborhood Organization vs. Party Organization",
+          "subtitle": "Leaders or Bosses?",
+          "file": "the-new-state/25.mp3",
+          "duration": 545,
+          "bytes": 4451840,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 26,
+          "part": 3,
+          "title": "Neighborhood Organization vs. Party Organization",
+          "subtitle": "A Responsible Neighborhood",
+          "file": "the-new-state/26.mp3",
+          "duration": 1333,
+          "bytes": 10751739,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 27,
+          "part": 3,
+          "title": "From Neighborhood to Nation: The Unifying State",
+          "file": "the-new-state/27.mp3",
+          "duration": 1352,
+          "bytes": 10905129,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 28,
+          "part": 3,
+          "title": "Political Pluralism",
+          "file": "the-new-state/28.mp3",
+          "duration": 1263,
+          "bytes": 10195197,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 29,
+          "part": 3,
+          "title": "Political Pluralism and Sovereignty",
+          "file": "the-new-state/29.mp3",
+          "duration": 1711,
+          "bytes": 13777333,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 30,
+          "part": 3,
+          "title": "Political Pluralism and Functionalism",
+          "subtitle": "The Service State vs. the “Sovereign State”",
+          "file": "the-new-state/30.mp3",
+          "duration": 837,
+          "bytes": 6781952,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 31,
+          "part": 3,
+          "title": "Political Pluralism and the True Federal State",
+          "file": "the-new-state/31.mp3",
+          "duration": 1629,
+          "bytes": 13117595,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 32,
+          "part": 3,
+          "title": "Political Pluralism (Concluded)",
+          "file": "the-new-state/32.mp3",
+          "duration": 926,
+          "bytes": 7499164,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 33,
+          "part": 3,
+          "title": "Increasing Recognition of the Occupational Group",
+          "file": "the-new-state/33.mp3",
+          "duration": 1163,
+          "bytes": 9392745,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 34,
+          "part": 4,
+          "title": "The Moral State and Creative Citizenship",
+          "file": "the-new-state/34.mp3",
+          "duration": 1211,
+          "bytes": 9776214,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 35,
+          "part": 4,
+          "title": "The World State",
+          "file": "the-new-state/35.mp3",
+          "duration": 1874,
+          "bytes": 15076121,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 36,
+          "part": null,
+          "title": "The Training for the New Democracy",
+          "label": "Appendix",
+          "file": "the-new-state/36.mp3",
+          "duration": 1400,
+          "bytes": 11290890,
+          "titleSource": "markdown"
+        },
+        {
+          "number": 37,
+          "part": null,
+          "title": "Endnotes",
+          "label": "Endnotes",
+          "file": "the-new-state/37.mp3",
+          "duration": 2430,
+          "bytes": 19524859,
+          "titleSource": "manual"
+        }
+      ],
+      "zip": null,
+      "feed": "feeds/the-new-state.xml"
+    }
+  ]
 }
