@@ -1,0 +1,19 @@
+# Listen stats Worker. Not deployed yet.
+# Setup (once):  npx wrangler d1 create listen-stats   -> paste the id below
+#                npx wrangler d1 execute listen-stats --remote --file=schema.sql
+# Deploy:        npx wrangler deploy
+name = "listen-stats"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Same-origin with the site, so no CORS and no cookies are involved.
+routes = [{ pattern = "listen.dayaweb.org/api/*", zone_name = "dayaweb.org" }]
+
+[vars]
+SITE_URL = "https://listen.dayaweb.org/"
+EXTRA_ORIGINS = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "listen-stats"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"

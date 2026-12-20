@@ -1,0 +1,25 @@
+# Dependencies and local tooling
+node_modules/
+.wrangler/
+.dev.vars
+
+# Local test book (placeholder audio, preview badge)
+dev/
+
+# Secrets and environment files
+.env
+.env.*
+
+# Audio never goes in git: it lives in Cloudflare R2
+*.mp3
+*.wav
+*.m4a
+*.zip
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
