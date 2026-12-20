@@ -3,7 +3,7 @@
 // - Book badges and feed QR codes: cache first.
 // - Audio: served from the offline cache when the book was downloaded, with proper
 //   byte-range (206) responses so seeking works; otherwise straight from the network.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `listen-shell-${VERSION}`;
 const IMAGES = 'listen-images-v1';
 const AUDIO = 'listen-audio-v1'; // must match js/offline.js
@@ -12,7 +12,7 @@ const SHELL_FILES = [
   '/', '/index.html', '/books.json', '/manifest.webmanifest', '/css/app.css',
   '/js/app.js', '/js/util.js', '/js/icons.js', '/js/store.js', '/js/stats.js',
   '/js/player.js', '/js/offline.js', '/js/install.js', '/js/sheet.js',
-  '/icons/favicon.svg', '/icons/icon-192.png', '/icons/apple-touch-icon.png',
+  '/icons/favicon-48.png', '/img/logo.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (e) => {

@@ -1,12 +1,12 @@
 {
-  "name": "Listen",
+  "name": "DayaWeb Listen",
   "short_name": "Listen",
-  "description": "Public-domain books, read aloud. No sign-up.",
+  "description": "Public-domain books, papers and articles read aloud. No sign-up required. Hassle-free.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#2f2f2f",
+  "background_color": "#f7f7f6",
   "theme_color": "#2f2f2f",
   "categories": ["books", "education", "entertainment"],
   "icons": [

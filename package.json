@@ -8,7 +8,6 @@
     "dev": "node tools/serve.mjs",
     "dev:sample": "node tools/make-sample.mjs && node tools/serve.mjs --sample",
     "feeds": "node tools/build-feeds.mjs",
-    "icons": "node tools/make-icons.mjs",
     "check": "node tools/build-feeds.mjs --check"
   },
   "devDependencies": {

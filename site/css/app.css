@@ -74,9 +74,12 @@ main { max-width: 1120px; margin: 0 auto; padding: calc(env(safe-area-inset-top,
 .link-btn { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; min-height: var(--tap); }
 
 /* ---------- Library ---------- */
-.lib-head { margin-bottom: 24px; }
+.lib-head { margin-bottom: 24px; display: flex; gap: 16px; align-items: flex-start; }
+.lib-head > div { min-width: 0; }
+.logo { width: 88px; height: 88px; flex: none; border-radius: 18px; background: #f7f7f6; }
+.lib-head h1 { font-size: 34px; }
+.logo-sm { width: 28px; height: 28px; border-radius: 7px; background: #f7f7f6; margin-right: 6px; }
 .eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-.lib-head h1 { font-size: 44px; }
 .lede { margin: 6px 0 0; color: var(--muted); }
 .install-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
 .hint { font-size: 14px; color: var(--muted); margin: 0; }
@@ -286,7 +289,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 /* ---------- Desktop ---------- */
 @media (min-width: 900px) {
   :root { --pad: 32px; }
-  .lib-head h1 { font-size: 56px; }
+  .lib-head h1 { font-size: 48px; }
+  .logo { width: 120px; height: 120px; border-radius: 24px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 28px 22px; }
   .continue { max-width: 560px; }
   .book-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: start; }

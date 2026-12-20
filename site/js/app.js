@@ -81,14 +81,16 @@ const badgeUrl = (bk) => player.audioUrl(bk.badge);
 /* ---------------- Library ---------------- */
 
 function renderLibrary() {
-  document.title = 'Listen · Dayaweb';
+  document.title = 'DayaWeb Listen';
   const books = lib.books;
   main.innerHTML = `
     <header class="lib-head">
-      <p class="eyebrow">Dayaweb</p>
-      <h1>Listen</h1>
-      <p class="lede">Public-domain books, read aloud. No sign-up.</p>
-      <div class="install-row" id="install"></div>
+      <img class="logo" src="/img/logo.png" alt="" width="96" height="96">
+      <div>
+        <h1>DayaWeb Listen</h1>
+        <p class="lede">Public-domain books, papers and articles read aloud. No sign-up required. Hassle-free.</p>
+        <div class="install-row" id="install"></div>
+      </div>
     </header>
     <div id="continue"></div>
     <section aria-labelledby="lib-h">
@@ -168,14 +170,14 @@ function renderNotFound() {
 }
 
 function renderBook(bk) {
-  document.title = `${bk.title} · Listen`;
+  document.title = `${bk.title} · DayaWeb Listen`;
   filters[bk.slug] ||= 'all';
   const count = bk.chapters.length;
   const total = bk.chapters.reduce((t, c) => t + (c.duration || 0), 0);
   const dev = device();
   const feed = feedUrl(lib, bk);
   main.innerHTML = `
-    <a class="back" href="#/">${I.chevronLeft} Library</a>
+    <a class="back" href="#/"><img class="logo-sm" src="/img/logo.png" alt="" width="32" height="32">${I.chevronLeft} Library</a>
     <div class="book-layout">
       <div class="book-side">
         <div class="book-head">
