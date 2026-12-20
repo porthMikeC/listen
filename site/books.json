@@ -2,7 +2,7 @@
   "site": {
     "siteUrl": "https://listen.dayaweb.org/",
     "audioBase": "https://audio.dayaweb.org/",
-    "statsBase": "/api/"
+    "statsBase": null
   },
   "books": []
 }
