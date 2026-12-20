@@ -1,0 +1,10 @@
+// The public site: a Worker that only serves the static files in ./site.
+// Cloudflare deploys it automatically on every push to main (Workers Builds).
+// The stats Worker is separate, in worker/.
+{
+  "name": "listen",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site"
+  }
+}
