@@ -198,6 +198,7 @@ if (flag('--write')) {
   const lib = JSON.parse(fs.readFileSync(libFile, 'utf8'));
   const e = entry();
   const i = lib.books.findIndex((b) => b.slug === cfg.slug);
+  if (i >= 0 && lib.books[i].added) e.added = lib.books[i].added;
   if (i >= 0) lib.books[i] = e; else lib.books.push(e);
   fs.writeFileSync(libFile, JSON.stringify(lib, null, 2) + '\n');
   execFileSync(process.execPath, [path.join(root, 'tools', 'build-feeds.mjs')], { stdio: 'inherit' });

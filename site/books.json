@@ -129,8 +129,9 @@
           "number": 10,
           "part": 1,
           "title": "Society",
-          "file": null,
-          "duration": 0,
+          "file": "the-new-state/10.mp3",
+          "duration": 355,
+          "bytes": 2928547,
           "titleSource": "markdown"
         },
         {
