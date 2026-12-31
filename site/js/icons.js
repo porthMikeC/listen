@@ -19,5 +19,6 @@ export const I = {
   podcast: svg('<circle cx="12" cy="11" r="2.5"/><path d="M12 13.5V21"/><path d="M7.8 15.2a6 6 0 1 1 8.4 0"/><path d="M5 18a10 10 0 1 1 14 0"/>'),
   check: svg('<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>'),
   install: svg('<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6"/><path d="m9.5 11.5 2.5 2.5 2.5-2.5"/>'),
+  share: svg('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.7 7.6-4.4M8.2 13.3l7.6 4.4"/>'),
   bars: '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>',
 };

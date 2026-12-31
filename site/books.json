@@ -386,6 +386,212 @@
       ],
       "zip": null,
       "feed": "feeds/the-new-state.xml"
+    },
+    {
+      "slug": "creative-experience",
+      "title": "Creative Experience",
+      "author": "Mary Parker Follett",
+      "year": 1924,
+      "badge": "covers/creative-experience.png",
+      "description": "Mary Parker Follett’s 1924 study of how people can work through their differences without domination or compromise. Drawing on psychology, law and everyday working life, she argues that power is something we develop together, not something we hold over others.",
+      "sourceLabel": "1924 text",
+      "rights": "First published in 1924. Mary Parker Follett died in 1933. This text is in the public domain.",
+      "narration": "AI-generated",
+      "added": "2026-12-31",
+      "parts": [
+        {
+          "id": 1,
+          "title": "Experience as Self-Sustaining and Self-Renewing Process"
+        },
+        {
+          "id": 2,
+          "title": "An Experimental Attitude Toward Experience"
+        }
+      ],
+      "chapters": [
+        {
+          "number": 0,
+          "part": null,
+          "title": "Introduction",
+          "file": "creative-experience/00.mp3",
+          "duration": 1195,
+          "bytes": 9635197,
+          "titleSource": "manual"
+        },
+        {
+          "number": 1,
+          "part": 1,
+          "title": "Vicarious Experience",
+          "subtitle": "Are Experts the Revealers of Truth?",
+          "file": "creative-experience/01.mp3",
+          "duration": 3080,
+          "bytes": 24721699,
+          "titleSource": "manual"
+        },
+        {
+          "number": 2,
+          "part": 1,
+          "title": "Vicarious Experience",
+          "subtitle": "Is the Legal Order the Guardian of Truth?",
+          "file": "creative-experience/02.mp3",
+          "duration": 2481,
+          "bytes": 19925205,
+          "titleSource": "manual"
+        },
+        {
+          "number": 3,
+          "part": 1,
+          "title": "Experience in the Light of Recent Psychology",
+          "subtitle": "Circular Response",
+          "file": "creative-experience/03.mp3",
+          "duration": 2976,
+          "bytes": 23883488,
+          "titleSource": "manual"
+        },
+        {
+          "number": 4,
+          "part": 1,
+          "title": "Experience in the Light of Recent Psychology",
+          "subtitle": "Integrative Behavior",
+          "file": "creative-experience/04.mp3",
+          "duration": 1465,
+          "bytes": 11800082,
+          "titleSource": "manual"
+        },
+        {
+          "number": 5,
+          "part": 1,
+          "title": "Experience in the Light of Recent Psychology",
+          "subtitle": "The Gestalt Concept",
+          "file": "creative-experience/05.mp3",
+          "duration": 3029,
+          "bytes": 24307509,
+          "titleSource": "manual"
+        },
+        {
+          "number": 6,
+          "part": 1,
+          "title": "Experience Not a Process of Adjustment",
+          "file": "creative-experience/06.mp3",
+          "duration": 1738,
+          "bytes": 13979920,
+          "titleSource": "manual"
+        },
+        {
+          "number": 7,
+          "part": 1,
+          "title": "Experience Not a Verifying Process",
+          "file": "creative-experience/07.mp3",
+          "duration": 1191,
+          "bytes": 9604510,
+          "titleSource": "manual"
+        },
+        {
+          "number": 8,
+          "part": 1,
+          "title": "Formulated Experience",
+          "subtitle": "The Relation of Percept to Concept",
+          "file": "creative-experience/08.mp3",
+          "duration": 1239,
+          "bytes": 9989683,
+          "titleSource": "manual"
+        },
+        {
+          "number": 9,
+          "part": 1,
+          "title": "Experience as Creating",
+          "file": "creative-experience/09.mp3",
+          "duration": 2534,
+          "bytes": 20348767,
+          "titleSource": "manual"
+        },
+        {
+          "number": 10,
+          "part": 1,
+          "title": "Power",
+          "subtitle": "The Conditions of its Validity",
+          "file": "creative-experience/10.mp3",
+          "duration": 1681,
+          "bytes": 13527062,
+          "titleSource": "manual"
+        },
+        {
+          "number": 11,
+          "part": 2,
+          "title": "“Consent” Not the Technique of Democracy",
+          "file": "creative-experience/11.mp3",
+          "duration": 1554,
+          "bytes": 12512733,
+          "titleSource": "manual"
+        },
+        {
+          "number": 12,
+          "part": 2,
+          "title": "A Participant Electorate",
+          "file": "creative-experience/12.mp3",
+          "duration": 2264,
+          "bytes": 18186458,
+          "titleSource": "manual"
+        },
+        {
+          "number": 13,
+          "part": 2,
+          "title": "The Dynamics of Representation",
+          "subtitle": "A Non-Intellectualistic View",
+          "file": "creative-experience/13.mp3",
+          "duration": 2671,
+          "bytes": 21442187,
+          "titleSource": "manual"
+        },
+        {
+          "number": 14,
+          "part": 2,
+          "title": "Law as Self-Creating from the Daily Activities of Men",
+          "file": "creative-experience/14.mp3",
+          "duration": 1701,
+          "bytes": 13684440,
+          "titleSource": "manual"
+        },
+        {
+          "number": 15,
+          "part": 2,
+          "title": "The Limits of a Pragmatic Jurisprudence",
+          "file": "creative-experience/15.mp3",
+          "duration": 1182,
+          "bytes": 9535136,
+          "titleSource": "manual"
+        },
+        {
+          "number": 16,
+          "part": 2,
+          "title": "The Creative Area of Law",
+          "file": "creative-experience/16.mp3",
+          "duration": 1247,
+          "bytes": 10054435,
+          "titleSource": "manual"
+        },
+        {
+          "number": 17,
+          "part": 2,
+          "title": "Parallel Developments in Psychology and Law",
+          "file": "creative-experience/17.mp3",
+          "duration": 517,
+          "bytes": 4215355,
+          "titleSource": "manual"
+        },
+        {
+          "number": 18,
+          "part": 2,
+          "title": "Conclusion",
+          "subtitle": "Experience as Evocation",
+          "file": "creative-experience/18.mp3",
+          "duration": 445,
+          "bytes": 3639609,
+          "titleSource": "manual"
+        }
+      ],
+      "zip": null,
+      "feed": "feeds/creative-experience.xml"
     }
   ]
 }

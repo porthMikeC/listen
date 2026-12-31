@@ -1,0 +1,43 @@
+{
+  "slug": "creative-experience",
+  "title": "Creative Experience",
+  "author": "Mary Parker Follett",
+  "year": 1924,
+  "description": "Mary Parker Follett’s 1924 study of how people can work through their differences without domination or compromise. Drawing on psychology, law and everyday working life, she argues that power is something we develop together, not something we hold over others.",
+  "sourceLabel": "1924 text",
+  "source": "",
+  "rights": "First published in 1924. Mary Parker Follett died in 1933. This text is in the public domain.",
+  "narration": "AI-generated",
+  "zip": false,
+  "parts": [
+    { "id": 1, "title": "Experience as Self-Sustaining and Self-Renewing Process" },
+    { "id": 2, "title": "An Experimental Attitude Toward Experience" }
+  ],
+  "input": {
+    "audio": "../CreativeExperience/Audio",
+    "badge": "dev/creative-experience-badge.png",
+    "audioPattern": "^\\d+-(?:introduction|chapter-(\\d+)-)",
+    "gainDb": 3.4
+  },
+  "chapters": [
+    { "number": 0, "title": "Introduction" },
+    { "number": 1, "part": 1, "title": "Vicarious Experience", "subtitle": "Are Experts the Revealers of Truth?" },
+    { "number": 2, "part": 1, "title": "Vicarious Experience", "subtitle": "Is the Legal Order the Guardian of Truth?" },
+    { "number": 3, "part": 1, "title": "Experience in the Light of Recent Psychology", "subtitle": "Circular Response" },
+    { "number": 4, "part": 1, "title": "Experience in the Light of Recent Psychology", "subtitle": "Integrative Behavior" },
+    { "number": 5, "part": 1, "title": "Experience in the Light of Recent Psychology", "subtitle": "The Gestalt Concept" },
+    { "number": 6, "part": 1, "title": "Experience Not a Process of Adjustment" },
+    { "number": 7, "part": 1, "title": "Experience Not a Verifying Process" },
+    { "number": 8, "part": 1, "title": "Formulated Experience", "subtitle": "The Relation of Percept to Concept" },
+    { "number": 9, "part": 1, "title": "Experience as Creating" },
+    { "number": 10, "part": 1, "title": "Power", "subtitle": "The Conditions of its Validity" },
+    { "number": 11, "part": 2, "title": "“Consent” Not the Technique of Democracy" },
+    { "number": 12, "part": 2, "title": "A Participant Electorate" },
+    { "number": 13, "part": 2, "title": "The Dynamics of Representation", "subtitle": "A Non-Intellectualistic View" },
+    { "number": 14, "part": 2, "title": "Law as Self-Creating from the Daily Activities of Men" },
+    { "number": 15, "part": 2, "title": "The Limits of a Pragmatic Jurisprudence" },
+    { "number": 16, "part": 2, "title": "The Creative Area of Law" },
+    { "number": 17, "part": 2, "title": "Parallel Developments in Psychology and Law" },
+    { "number": 18, "part": 2, "title": "Conclusion", "subtitle": "Experience as Evocation" }
+  ]
+}

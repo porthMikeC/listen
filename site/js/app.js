@@ -1,5 +1,5 @@
 // Listen: library and book pages, the player dock, downloads.
-import { $, $$, esc, fmtTime, fmtLong, fmtBytes, plural, chapterLabel, chapterName, chapterLine, toast, device } from './util.js';
+import { $, $$, esc, fmtTime, fmtLong, fmtBytes, plural, chapterLabel, chapterName, chapterLine, toast, device, share } from './util.js';
 import { I } from './icons.js';
 import * as store from './store.js';
 import * as stats from './stats.js';
@@ -91,6 +91,7 @@ function renderLibrary() {
         <p class="lede">Public-domain books, papers and articles read aloud. No sign-up required. Hassle-free.</p>
         <div class="install-row" id="install"></div>
       </div>
+      <button class="icon-btn share-app" data-act="share-app" aria-label="Share DayaWeb Listen" title="Share">${I.share}</button>
     </header>
     <div id="continue"></div>
     <section aria-labelledby="lib-h">
@@ -156,7 +157,7 @@ function renderInstall() {
   box.innerHTML = m === 'prompt'
     ? `<button class="btn" data-act="install">${I.install} Install app</button>`
     : m === 'ios-hint'
-      ? `<p class="hint">To install: tap Share, then <strong>Add to Home Screen</strong>.</p>`
+      ? `<p class="hint">To install: tap your browser's Share button, then <strong>Add to Home Screen</strong>.</p>`
       : '';
 }
 
@@ -182,7 +183,10 @@ function renderBook(bk) {
         <div class="book-head">
           <img src="${esc(badgeUrl(bk))}" alt="Cover of ${esc(bk.title)}" width="400" height="400">
           <div>
-            <h1>${esc(bk.title)}</h1>
+            <div class="title-row">
+              <h1>${esc(bk.title)}</h1>
+              <button class="icon-btn" data-act="share-book" aria-label="Share ${esc(bk.title)}" title="Share">${I.share}</button>
+            </div>
             <p class="author">${esc(bk.author)}</p>
             <p class="meta">${esc(bk.year)} · ${plural(count, 'chapter')} · ${fmtLong(total)} · ${esc(bk.narration || 'AI-narrated')}</p>
             <p class="listens" id="listens" hidden></p>
@@ -580,6 +584,12 @@ function onMainClick(e) {
   switch (b.dataset.act) {
     case 'toggle': player.toggle(); break;
     case 'install': install.prompt(); break;
+    case 'share-app':
+      share({ title: 'DayaWeb Listen', text: 'Free public-domain audiobooks. No sign-up.', url: `${location.origin}/` });
+      break;
+    case 'share-book':
+      if (bk) share({ title: bk.title, text: `${bk.title} by ${bk.author}: listen free, no sign-up.`, url: `${location.origin}/#/book/${bk.slug}` });
+      break;
     case 'play': if (bk) player.playChapter(bk, i); break;
     case 'menu': if (bk) chapterMenu(bk, i); break;
     case 'filter': if (bk) { filters[bk.slug] = b.dataset.f; renderChips(bk); renderList(bk); } break;

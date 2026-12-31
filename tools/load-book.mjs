@@ -3,10 +3,11 @@
 //   ... --encode     re-encode to 64 kbps mono with ID3 tags + cover, build badge and ZIP into out/<slug>/
 //   ... --upload     upload out/<slug>/ to R2 (bucket from --bucket, default listen-audio)
 //   ... --write      write the entry into site/books.json and rebuild the feed
-// Titles come from the first line of each Markdown file, never invented.
+// Titles come from the first line of each Markdown file, never invented; or from "chapters" in
+// the book's config when the text is one file (audio is then paired by input.audioPattern).
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,7 +18,7 @@ const cfgPath = args.find((a) => a.endsWith('.json'));
 if (!cfgPath) { console.error('usage: node tools/load-book.mjs books/<slug>.json [--encode] [--upload] [--write]'); process.exit(1); }
 const cfg = JSON.parse(fs.readFileSync(path.resolve(root, cfgPath), 'utf8'));
 const inp = cfg.input;
-const textDir = path.resolve(root, inp.text);
+const textDir = cfg.chapters ? null : path.resolve(root, inp.text);
 const audioDir = path.resolve(root, inp.audio);
 const out = path.join(root, 'out', cfg.slug);
 const bucket = opt('--bucket', 'listen-audio');
@@ -33,7 +34,7 @@ function roman(s) {
 // ---- Text: one Markdown file per chapter, NN_..._PartN_...md
 const report = { notes: [], problems: [] };
 const partNames = {};
-const mdFiles = fs.readdirSync(textDir).filter((f) => /^\d+_.*\.md$/i.test(f)).sort();
+const mdFiles = !textDir ? [] : fs.readdirSync(textDir).filter((f) => /^\d+_.*\.md$/i.test(f)).sort();
 const chapters = mdFiles.map((f) => {
   const num = Number(f.match(/^(\d+)/)[1]);
   const part = Number((f.match(/_Part(\d+)_/i) || [])[1]) || null;
@@ -62,6 +63,7 @@ const chapters = mdFiles.map((f) => {
   }
   return { number: num, part, title, subtitle, titleSource, md: f, label: isAppendix ? 'Appendix' : null, key: isIntro ? 'INTRODUCTION' : isAppendix ? 'APPENDIX' : num };
 });
+for (const x of cfg.chapters || []) chapters.push({ part: null, subtitle: null, label: null, ...x, titleSource: 'manual', md: null, key: x.number });
 for (const x of cfg.extraTracks || []) chapters.push({ number: x.number, part: null, title: x.title, subtitle: null, titleSource: 'manual', md: null, label: x.label, key: x.key });
 
 // ---- Audio: The-New-State-<ROMAN|INTRODUCTION|APPENDIX|ENDNOTES>-...-<hash>.mp3
@@ -69,6 +71,14 @@ const mp3s = fs.readdirSync(audioDir).filter((f) => /\.mp3$/i.test(f));
 const byKey = new Map();
 for (const f of mp3s) {
   if ((inp.ignoreAudio || []).some((s) => f.includes(s))) { report.notes.push(`ignored audio: ${f}`); continue; }
+  if (inp.audioPattern) {
+    const m = f.match(new RegExp(inp.audioPattern, 'i'));
+    if (!m) { report.problems.push(`audio not matched (unexpected name): ${f}`); continue; }
+    const k = Number(m[1] || 0);
+    if (byKey.has(k)) report.problems.push(`two audio files for ${k}: ${byKey.get(k)} and ${f}`);
+    byKey.set(k, f);
+    continue;
+  }
   if (!f.startsWith(inp.audioPrefix)) { report.problems.push(`audio not matched (unexpected name): ${f}`); continue; }
   const tok = f.slice(inp.audioPrefix.length).split('-')[0];
   const key = roman(tok) ?? tok.toUpperCase();
@@ -123,21 +133,22 @@ if (flag('--encode')) {
   run(ffmpeg, ['-y', '-v', 'error', '-i', path.resolve(root, inp.badge), '-vf', 'scale=1400:1400:flags=lanczos', badge]);
   run(ffmpeg, ['-y', '-v', 'error', '-i', badge, '-vf', 'scale=600:600', '-q:v', '3', coverJpg]);
   const playable = chapters.filter((c) => c.src);
-  for (const [i, c] of playable.entries()) {
+  await pool(4, playable.entries(), async ([i, c]) => {
     const dst = path.join(out, `${String(c.number).padStart(2, '0')}.mp3`);
-    if (fs.existsSync(dst) && fs.statSync(dst).size > 0) { console.log('exists, skipped', path.basename(dst)); continue; }
-    const t = `${c.label || (c.number === 0 ? 'Introduction' : 'Chapter ' + c.number)}${c.title !== (c.label || 'Introduction') ? ': ' + c.title : ''}`;
-    process.stdout.write(`encoding ${path.basename(dst)} ... `);
-    run(ffmpeg, ['-y', '-v', 'error', '-i', path.join(audioDir, c.src), '-i', coverJpg,
-      '-map', '0:a', '-map', '1:v', '-c:a', 'libmp3lame', '-b:a', '64k', '-ac', '1', '-ar', '44100',
+    if (fs.existsSync(dst) && fs.statSync(dst).size > 0) { console.log('exists, skipped', path.basename(dst)); return; }
+    const t = `${c.label || (c.number === 0 ? 'Introduction' : 'Chapter ' + c.number)}${c.title !== (c.label || 'Introduction') ? ': ' + c.title : ''}${c.subtitle ? `: ${c.subtitle}` : ''}`;
+    const gain = inp.gainDb ? ['-af', `volume=${inp.gainDb}dB,alimiter=limit=0.95:level=false`] : [];
+    await runAsync(ffmpeg, ['-y', '-v', 'error', '-i', path.join(audioDir, c.src), '-i', coverJpg,
+      '-map', '0:a', '-map', '1:v', ...gain, '-c:a', 'libmp3lame', '-b:a', '64k', '-ac', '1', '-ar', '44100',
       '-c:v', 'copy', '-disposition:v', 'attached_pic', '-id3v2_version', '3', '-map_metadata', '-1',
       '-metadata', `title=${t}`, '-metadata', `artist=${cfg.author}`, '-metadata', `album=${cfg.title}`,
       '-metadata', `track=${i + 1}/${playable.length}`, '-metadata', `date=${cfg.year}`, '-metadata', 'genre=Audiobook',
       '-metadata:s:v', 'title=Album cover', '-metadata:s:v', 'comment=Cover (front)', dst + '.part.mp3']);
     fs.renameSync(dst + '.part.mp3', dst);
-    console.log('done');
-  }
+    console.log('encoded', path.basename(dst));
+  });
   // ZIP with readable names
+  if (cfg.zip !== false) {
   const stage = path.join(root, 'out', `${cfg.slug}-zip`, cfg.title);
   fs.rmSync(path.dirname(stage), { recursive: true, force: true });
   fs.mkdirSync(stage, { recursive: true });
@@ -151,6 +162,7 @@ if (flag('--encode')) {
   run('tar', ['-a', '-c', '-f', zip, '-C', path.dirname(stage), cfg.title]);
   fs.rmSync(path.dirname(stage), { recursive: true, force: true });
   console.log('ZIP', Math.round(fs.statSync(zip).size / 1e6), 'MB');
+  }
 }
 
 // ---- Entry for books.json (from encoded files)
@@ -184,12 +196,11 @@ if (flag('--upload')) {
     [path.join(out, 'covers', `${cfg.slug}.png`), `covers/${cfg.slug}.png`, 'image/png'],
     ...chapters.filter((c) => c.src).map((c) => [path.join(out, `${String(c.number).padStart(2, '0')}.mp3`), `${cfg.slug}/${String(c.number).padStart(2, '0')}.mp3`, 'audio/mpeg']),
   ];
-  for (const [file, key, type] of files) {
+  await pool(3, files, async ([file, key, type]) => {
     if (!fs.existsSync(file)) { console.error('missing (run --encode first):', file); process.exit(1); }
-    process.stdout.write(`uploading ${key} ... `);
-    run('npx', ['wrangler', 'r2', 'object', 'put', `${bucket}/${key}`, '--file', file, '--content-type', type, '--cache-control', 'public,max-age=31536000', '--remote'], true);
-    console.log('done');
-  }
+    await runAsync('npx', ['wrangler', 'r2', 'object', 'put', `${bucket}/${key}`, '--file', file, '--content-type', type, '--cache-control', 'public,max-age=31536000', '--remote'], true);
+    console.log('uploaded', key);
+  });
 }
 
 // ---- Write books.json + feed
@@ -210,6 +221,22 @@ function run(cmd, a, shell = false) {
   const r = spawnSync(cmd, a, { stdio: ['ignore', 'pipe', 'pipe'], shell, encoding: 'utf8' });
   if (r.status !== 0) { console.error(`\nfailed: ${cmd} ${a.join(' ')}\n${r.stderr}`); process.exit(1); }
   return r.stdout;
+}
+function runAsync(cmd, a, shell = false) {
+  return new Promise((resolve) => {
+    const p = spawn(cmd, a, { stdio: ['ignore', 'ignore', 'pipe'], shell });
+    let err = '';
+    p.stderr.on('data', (d) => { err += d; });
+    p.on('close', (code) => {
+      if (code !== 0) { console.error(`\nfailed: ${cmd} ${a.join(' ')}\n${err}`); process.exit(1); }
+      resolve();
+    });
+  });
+}
+/** Runs fn over items, n at a time. */
+async function pool(n, items, fn) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: n }, async () => { while (queue.length) await fn(queue.shift()); }));
 }
 function which(name) {
   const r = spawnSync('where', [name], { encoding: 'utf8', shell: true });

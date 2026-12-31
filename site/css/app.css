@@ -80,7 +80,10 @@ main { max-width: 1120px; margin: 0 auto; padding: calc(env(safe-area-inset-top,
   background: #1e2752; color: #fff; border-radius: var(--radius); padding: 22px;
   font-family: Inter, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
 }
-.lib-head > div { min-width: 0; }
+.lib-head > div { min-width: 0; flex: 1; }
+.lib-head { position: relative; }
+.share-app { position: absolute; top: 8px; right: 8px; color: #fff; }
+.share-app:hover { background: #2a3f6e; }
 .logo { width: 88px; height: 88px; flex: none; border-radius: 18px; background: #f7f7f6; }
 .lib-head h1 { font-family: inherit; font-weight: 400; font-size: 34px; line-height: 1.15; color: #fff; }
 .lib-head .brand { color: #ffd43b; text-decoration: none; }
@@ -136,6 +139,9 @@ main { max-width: 1120px; margin: 0 auto; padding: calc(env(safe-area-inset-top,
 .book-head { display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: center; }
 .book-head img { width: 116px; height: 116px; border-radius: var(--radius); object-fit: cover; background: var(--raised); }
 .book-head h1 { font-size: 27px; }
+.title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.title-row .icon-btn { flex: none; margin: -6px -10px 0 0; color: var(--muted); }
+.title-row .icon-btn:hover { color: var(--text); }
 .book-head .author { margin: 4px 0 0; }
 .meta { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
 .listens { margin: 6px 0 0; font-size: 14px; color: var(--accent); }

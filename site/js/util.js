@@ -70,6 +70,16 @@ export function device() {
   return 'desktop';
 }
 
+/** Phones and tablets open their own share menu; computers copy the link. */
+export async function share({ title, text, url }) {
+  if (device() !== 'desktop' && navigator.share) {
+    try { await navigator.share({ title, text, url }); return; }
+    catch (e) { if (e.name === 'AbortError') return; /* closed the menu; anything else: copy instead */ }
+  }
+  try { await navigator.clipboard.writeText(url); toast('Link copied'); }
+  catch { toast(`Copy this link: ${url}`, 8000); }
+}
+
 export function isStandalone() {
   return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 }
