@@ -4,7 +4,6 @@ import * as store from './store.js';
 import * as stats from './stats.js';
 import { chapterName } from './util.js';
 
-export const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
 const STARTED_AFTER = 5;     // seconds played before a chapter counts as started
 const FINISH_WINDOW = 15;    // reaching the last 15 s by playing through = finished
 const HEARD_SHARE = 0.8;     // and at least 80% of it actually heard, so skipping to the end does not count
@@ -144,11 +143,9 @@ function applyRate() {
   audio.playbackRate = r;
 }
 
-export function cycleSpeed() {
+/** Each book remembers its own speed. */
+export function setSpeed(r) {
   if (!bk) return;
-  const cur = store.book(bk.slug).speed || 1;
-  const i = SPEEDS.indexOf(cur);
-  const r = SPEEDS[(i + 1) % SPEEDS.length];
   store.updateBook(bk.slug, (s) => { s.speed = r; });
   applyRate();
   emit('state');

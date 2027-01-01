@@ -98,6 +98,52 @@ export function openMenu(title, items) {
   dlg.showModal();
 }
 
+const SPEED_MIN = 0.5, SPEED_MAX = 3, SPEED_PRESETS = [0.7, 1, 1.2, 1.5, 1.7, 2];
+
+/** Speed panel: slider, - and + in steps of 0.1, and presets. Changes apply at once. */
+export function openSpeed(rate, onChange) {
+  const dlg = document.getElementById('menu');
+  const at = (r) => (r - SPEED_MIN) / (SPEED_MAX - SPEED_MIN);
+  const show = (r) => (Number.isInteger(r * 10) ? r.toFixed(1) : String(r));
+  dlg.setAttribute('aria-label', 'Playback speed');
+  dlg.innerHTML = `<div class="sheet-in speed">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="speed-head"><h2>Speed</h2><output data-val></output></div>
+    <div class="speed-row">
+      <button class="speed-step" data-step="-0.1" aria-label="Slower">${I.minus}</button>
+      <div class="speed-slide" style="--one:${at(1)}">
+        <input type="range" min="${SPEED_MIN}" max="${SPEED_MAX}" step="0.1" aria-label="Playback speed">
+      </div>
+      <button class="speed-step" data-step="0.1" aria-label="Faster">${I.plus}</button>
+    </div>
+    <div class="speed-presets">${SPEED_PRESETS.map((r) => `<div><button data-rate="${r}">${show(r)}</button>${r === 1 ? '<small>Default</small>' : ''}</div>`).join('')}</div>
+    <button class="btn speed-done" data-close>Done</button>
+  </div>`;
+  const input = dlg.querySelector('input');
+  const paint = () => {
+    input.value = rate;
+    input.style.setProperty('--at', at(rate));
+    input.setAttribute('aria-valuetext', `${show(rate)} times`);
+    dlg.querySelector('[data-val]').textContent = `${show(rate)}×`;
+    dlg.querySelector('[data-step="-0.1"]').disabled = rate <= SPEED_MIN;
+    dlg.querySelector('[data-step="0.1"]').disabled = rate >= SPEED_MAX;
+    dlg.querySelectorAll('[data-rate]').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.rate) === rate));
+  };
+  const set = (r) => {
+    rate = Math.min(SPEED_MAX, Math.max(SPEED_MIN, Math.round(r * 10) / 10));
+    paint();
+    onChange(rate);
+  };
+  input.addEventListener('input', () => set(Number(input.value)));
+  dlg.onclick = (e) => {
+    const b = e.target.closest('[data-step], [data-rate]');
+    if (b) set(b.dataset.rate ? Number(b.dataset.rate) : rate + Number(b.dataset.step));
+  };
+  paint();
+  wireClose(dlg);
+  dlg.showModal();
+}
+
 function wireClose(dlg) {
   dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
   // Tap on the backdrop closes.

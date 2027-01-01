@@ -295,6 +295,26 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .menu-item.on { color: var(--accent); font-weight: 600; }
 .menu-item[aria-disabled="true"] { color: var(--muted); cursor: default; }
 
+/* speed panel */
+.speed-head { display: flex; justify-content: space-between; align-items: baseline; }
+.speed-head output { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.speed-row { display: flex; align-items: center; gap: 14px; margin: 22px 0; }
+.speed-step { flex: none; width: 52px; height: 52px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--unplayed); background: none; cursor: pointer; }
+.speed-step:hover { background: var(--raised-2); }
+.speed-step:disabled { opacity: .4; cursor: default; }
+.speed-step svg { width: 22px; height: 22px; }
+.speed-slide { --t: 24px; flex: 1; min-width: 0; position: relative; display: flex; }
+.speed-slide::before { content: ""; position: absolute; width: 2px; height: 30px; top: 7px; margin-left: -1px; background: var(--muted); left: calc(var(--t) / 2 + var(--one) * (100% - var(--t))); }
+.speed-slide input { position: relative; width: 100%; height: 44px; margin: 0; --p: calc(var(--t) / 2 + var(--at, 0) * (100% - var(--t))); }
+.speed-slide input::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -10px; }
+.speed-slide input::-moz-range-thumb { width: 24px; height: 24px; }
+.speed-presets { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.speed-presets button { width: 100%; min-height: var(--tap); padding: 0; border-radius: 10px; border: 2px solid var(--unplayed); background: none; font-size: 16px; font-weight: 600; cursor: pointer; }
+.speed-presets button:hover { background: var(--raised-2); }
+.speed-presets button[aria-pressed="true"] { border-color: var(--accent); background: rgba(224,164,88,.16); color: var(--accent); }
+.speed-presets small { display: block; margin-top: 4px; text-align: center; font-size: 11px; text-transform: uppercase; color: var(--muted); }
+.speed-done { width: 100%; margin-top: 18px; }
+
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--dock-h) + var(--safe-b) + 16px); transform: translateX(-50%) translateY(20px);
   background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px;

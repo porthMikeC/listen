@@ -6,7 +6,7 @@ import * as stats from './stats.js';
 import * as player from './player.js';
 import * as offline from './offline.js';
 import * as install from './install.js';
-import { openListenSheet, openMenu, feedUrl } from './sheet.js';
+import { openListenSheet, openMenu, openSpeed, feedUrl } from './sheet.js';
 
 const main = $('#main');
 const dock = $('#dock');
@@ -565,7 +565,7 @@ function onDockClick(e) {
     case 'next': player.next(); break;
     case 'back': player.skip(-15); break;
     case 'fwd': player.skip(30); break;
-    case 'speed': player.cycleSpeed(); break;
+    case 'speed': openSpeed(cur.rate, player.setSpeed); break;
     case 'sleep': {
       const s = cur.sleep;
       const opt = (label, val) => ({

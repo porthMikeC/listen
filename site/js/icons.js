@@ -15,6 +15,8 @@ export const I = {
   chevronLeft: svg('<path d="m15 5-7 7 7 7"/>'),
   chevronUp: svg('<path d="m5 15 7-7 7 7"/>'),
   chevronDown: svg('<path d="m5 9 7 7 7-7"/>'),
+  minus: svg('<path d="M5 12h14"/>'),
+  plus: svg('<path d="M5 12h14M12 5v14"/>'),
   close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
   download: svg('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
   podcast: svg('<circle cx="12" cy="11" r="2.5"/><path d="M12 13.5V21"/><path d="M7.8 15.2a6 6 0 1 1 8.4 0"/><path d="M5 18a10 10 0 1 1 14 0"/>'),
