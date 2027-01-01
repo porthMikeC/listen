@@ -98,7 +98,18 @@ export function openMenu(title, items) {
   dlg.showModal();
 }
 
-const SPEED_MIN = 0.5, SPEED_MAX = 3, SPEED_PRESETS = [0.7, 1, 1.2, 1.5, 1.7, 2];
+/** A short note on a word. */
+export function openNote(title, text) {
+  const dlg = document.getElementById('menu');
+  dlg.setAttribute('aria-label', title);
+  dlg.innerHTML = `<div class="sheet-in"><div class="grabber" aria-hidden="true"></div>
+    <h2>${esc(title)}</h2><p>${esc(text)}</p><button class="btn speed-done" data-close>Done</button></div>`;
+  dlg.onclick = null;
+  wireClose(dlg);
+  dlg.showModal();
+}
+
+const SPEED_MIN = 0.5, SPEED_MAX = 3, SPEED_PRESETS = [0.7, 0.8, 0.9, 1, 1.2, 1.5, 1.7, 2];
 
 /** Speed panel: slider, - and + in steps of 0.1, and presets. Changes apply at once. */
 export function openSpeed(rate, onChange) {

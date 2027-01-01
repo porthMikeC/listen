@@ -81,9 +81,9 @@ export function device() {
   return 'desktop';
 }
 
-/** Phones and tablets open their own share menu; computers copy the link. */
+/** Opens the device's own share dialog; copies the link where the browser has none. */
 export async function share({ title, text, url }) {
-  if (device() !== 'desktop' && navigator.share) {
+  if (navigator.share) {
     try { await navigator.share({ title, text, url }); return; }
     catch (e) { if (e.name === 'AbortError') return; /* closed the menu; anything else: copy instead */ }
   }

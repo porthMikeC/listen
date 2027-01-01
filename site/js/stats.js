@@ -1,5 +1,5 @@
 // Anonymous listening events. No cookies, no identifiers: each event stands alone.
-// The Worker adds only a coarse country and device class, then counts it.
+// The server adds only a coarse device class, then counts it.
 
 let base = null;
 const ref = classifyReferrer();

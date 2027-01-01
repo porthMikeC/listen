@@ -6,7 +6,8 @@ import * as stats from './stats.js';
 import * as player from './player.js';
 import * as offline from './offline.js';
 import * as install from './install.js';
-import { openListenSheet, openMenu, openSpeed, feedUrl } from './sheet.js';
+import * as full from './full.js';
+import { openListenSheet, openMenu, openSpeed, feedUrl, openNote } from './sheet.js';
 
 const main = $('#main');
 const dock = $('#dock');
@@ -14,7 +15,10 @@ let lib = { site: {}, books: [] };
 let route = { name: 'library' };
 const dl = {};        // slug -> { saved, total, busy, current, error }
 let dragging = false; // user is dragging the seek bar
-let expanded = false; // full player open on a book page
+
+// Shared links are /book/<slug>, so they can carry that book's title and cover.
+const shared = location.pathname.match(/^\/book\/([a-z0-9-]+)\/?$/);
+if (shared) history.replaceState(null, '', `/#/book/${shared[1]}`);
 
 install.registerServiceWorker();
 boot();
@@ -46,9 +50,12 @@ async function boot() {
 
   main.addEventListener('click', onMainClick);
   wireLongPress();
-  dock.addEventListener('click', onDockClick);
-  dock.addEventListener('input', onSeekInput);
-  dock.addEventListener('change', onSeekChange);
+  full.init({ controls, player, onClose: () => dock.querySelector('[data-act="expand"]')?.focus({ preventScroll: true }) });
+  for (const el of [dock, full.el]) {
+    el.addEventListener('click', onDockClick);
+    el.addEventListener('input', onSeekInput);
+    el.addEventListener('change', onSeekChange);
+  }
   addEventListener('keydown', onKey);
   navigate(false);
 }
@@ -62,7 +69,7 @@ function parseRoute() {
 
 function navigate(moveFocus) {
   route = parseRoute();
-  expanded = false;
+  full.close();
   // Tint the phone's own bars to match the page: navy library header, charcoal book pages.
   $('meta[name="theme-color"]').content = route.name === 'book' ? '#2f2f2f' : '#1e2752';
   if (route.name === 'book') {
@@ -92,9 +99,9 @@ function renderLibrary() {
     <header class="lib-head">
       <img class="logo" src="/img/logo.png" alt="" width="96" height="96">
       <div>
+        <div id="install"></div>
         <h1>Listen <small>a <a class="brand" href="https://www.dayaweb.org/">DayaWeb</a> production</small></h1>
-        <p class="lede">Public-domain books, papers and articles read aloud. No sign-up required. Hassle-free.</p>
-        <div class="install-row" id="install"></div>
+        <p class="lede">Public-domain books, papers and articles read aloud. No sign-up required. Hassle&#8209;free.</p>
       </div>
       <button class="icon-btn share-app" data-act="share-app" aria-label="Share DayaWeb Listen" title="Share">${I.share}</button>
     </header>
@@ -137,7 +144,7 @@ function bookCard(bk) {
 /** A cover for a book that isn't ready yet: nothing to open. */
 function soonCard(s) {
   return `<li><div class="card soon">
-    <span class="badge-wrap"><img src="${esc(s.cover)}" alt="" loading="lazy" width="300" height="300"></span>
+    <span class="badge-wrap">${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" width="300" height="300">` : `<span class="plain-cover" aria-hidden="true">${esc(s.title)}</span>`}</span>
     <span class="card-title">${esc(s.title)}</span>
     <span class="card-meta">${esc(s.author)} <b>Coming soon</b></span>
   </div></li>`;
@@ -167,12 +174,9 @@ function refreshContinue() {
 function renderInstall() {
   const box = $('#install');
   if (!box) return;
-  const m = install.mode();
-  box.innerHTML = m === 'prompt'
-    ? `<button class="btn" data-act="install">${I.install} Install app</button>`
-    : m === 'ios-hint'
-      ? `<p class="hint">To install: tap your browser's Share button, then <strong>Add to Home Screen</strong>.</p>`
-      : '';
+  box.innerHTML = install.mode()
+    ? `<button class="btn install-btn" data-act="install" aria-label="Install app">${I.install}<span>Install<i> app</i></span></button>`
+    : '';
 }
 
 /* ---------------- Book page ---------------- */
@@ -289,6 +293,12 @@ function renderList(bk) {
   $('#chlist').innerHTML = html;
 }
 
+/** The three icons that open a chapter's words, plain English version and links. */
+function trio(ch, i, act) {
+  if (!ch.extras) return '';
+  return `<div class="trio">${full.TABS.filter(([k]) => k === 'read' || ch.summary).map(([k, t, icon]) => `<button class="x-${k}" data-act="${act}" data-i="${i}" data-go="${k}" aria-label="${t}: ${esc(chapterName(ch))}" title="${t}">${icon}</button>`).join('')}</div>`;
+}
+
 function row(bk, { ch, i, c }, cur) {
   const isCur = cur.book === bk && cur.index === i;
   const missing = !ch.file;
@@ -314,6 +324,7 @@ function row(bk, { ch, i, c }, cur) {
       ${isCur ? I.bars : ''}
       <span class="ch-dur">${dur}</span>
     </button>
+    ${trio(ch, i, 'extra')}
     <button class="ch-more" data-act="menu" data-i="${i}" aria-label="Options for ${esc(chapterName(ch))}">${I.more}</button>
   </li>`;
 }
@@ -395,6 +406,7 @@ async function startDownload(bk) {
       const now = performance.now();
       if (now - last > 250 || current === 0) { last = now; refreshDownload(bk); }
     });
+    await Promise.all(bk.chapters.filter((c) => c.extras).map((c) => fetch('/' + c.extras).catch(() => {}))); // the service worker keeps these
     dl[bk.slug].busy = false;
     toast(`${bk.title} is saved for offline listening`);
   } catch (err) {
@@ -410,51 +422,29 @@ async function startDownload(bk) {
 function renderDock() {
   const cur = player.current();
   if (!cur.loaded) { dock.innerHTML = ''; return; }
-  const onItsPage = route.name === 'book' && route.slug === cur.book.slug;
-  dock.innerHTML = !onItsPage ? miniPlayer(cur) : expanded ? fullPlayer(cur) : barPlayer(cur);
+  dock.innerHTML = miniPlayer(cur);
+  full.update(cur, badgeUrl(cur.book));
   onTick();
 }
 
+/** Thin bar on every page. Tapping it opens the full-screen player. */
 function miniPlayer(cur) {
   const { book: bk, chapter: ch } = cur;
   return `<div class="player mini-wrap" role="region" aria-label="Player">
     <span class="mini-bar"><i data-mini-bar></i></span>
-    <div class="mini">
-      <a href="#/book/${esc(bk.slug)}">
+    <div class="mini${ch.extras ? ' has-trio' : ''}">
+      <button class="bar-open" data-act="expand" aria-label="Open player: ${esc(chapterLine(ch))}">
+        ${ch.extras ? '' : I.chevronUp}
         <img src="${esc(badgeUrl(bk))}" alt="" width="44" height="44">
-        <span style="min-width:0">
-          <span class="m-title">${esc(bk.title)}</span>
-          <span class="m-sub">${esc(chapterLine(ch))}</span>
-        </span>
-      </a>
-      <button class="play-btn" data-act="toggle" aria-label="${cur.paused ? 'Play' : 'Pause'}">${cur.paused ? I.play : I.pause}</button>
-    </div>
-  </div>`;
-}
-
-/** Thin bar on the book's own page. Tapping it opens the full controls. */
-function barPlayer(cur) {
-  const { chapter: ch } = cur;
-  const name = chapterName(ch);
-  return `<div class="player mini-wrap" role="region" aria-label="Player">
-    <span class="mini-bar"><i data-mini-bar></i></span>
-    <div class="mini">
-      <button class="bar-open" data-act="expand" aria-expanded="false" aria-label="Open player: ${esc(chapterLine(ch))}">
-        ${I.chevronUp}
         <span class="bar-text">
           <span class="m-title">${esc(ch.head)}</span>
-          <span class="m-sub">${name === ch.head ? '' : `${esc(name)} · `}<span data-bar-left></span></span>
+          <span class="m-sub"><span data-bar-left></span> · ${esc(bk.title)}</span>
         </span>
       </button>
+      ${trio(ch, cur.index, 'words')}
       <button class="play-btn" data-act="toggle" aria-label="${cur.paused ? 'Play' : 'Pause'}">${cur.paused ? I.play : I.pause}</button>
     </div>
   </div>`;
-}
-
-function setExpanded(on) {
-  expanded = on;
-  renderDock();
-  dock.querySelector(on ? '[data-act="collapse"]' : '[data-act="expand"]')?.focus({ preventScroll: true });
 }
 
 function sleepLabel(sleep) {
@@ -464,34 +454,23 @@ function sleepLabel(sleep) {
   return { html: `${m}m`, label: `Sleep timer: ${m} minutes left` };
 }
 
-function fullPlayer(cur) {
-  const { book: bk, chapter: ch } = cur;
+/** Seek bar and buttons at the foot of the full-screen player. */
+function controls(cur) {
   const sl = sleepLabel(cur.sleep);
   const rate = String(cur.rate);
-  return `<div class="player full" role="region" aria-label="Player">
-    <div class="full-in">
-      <div class="np-wrap">
-        <div>
-          <p class="np">${esc(bk.title)}</p>
-          <p class="np-title">${esc(chapterLine(ch))}</p>
-        </div>
-        <button class="icon-btn" data-act="collapse" aria-expanded="true" aria-label="Close full player">${I.chevronDown}</button>
-      </div>
-      <div class="seek">
-        <input type="range" id="seek" min="0" max="${Math.round(cur.duration) || 1}" step="1" value="0" aria-label="Position in chapter">
-        <div class="times"><span id="t-el">0:00</span><span id="t-rem">-0:00</span></div>
-      </div>
-      <div class="controls">
-        <button class="txt-btn" data-act="speed" aria-label="Playback speed ${rate} times. Change speed">${rate}×</button>
-        <button class="icon-btn" data-act="prev" aria-label="Start of chapter, then previous chapter">${I.prev}</button>
-        <button class="icon-btn skip-btn" data-act="back" aria-label="Back 15 seconds">${I.back}<small>15</small></button>
-        <button class="play-btn lg" data-act="toggle" aria-label="${cur.paused ? 'Play' : 'Pause'}">${cur.paused ? I.play : I.pause}</button>
-        <button class="icon-btn skip-btn" data-act="fwd" aria-label="Forward 30 seconds">${I.fwd}<small>30</small></button>
-        <button class="icon-btn" data-act="next" aria-label="End of chapter, then next chapter">${I.next}</button>
-        <button class="txt-btn sleep-btn${cur.sleep ? ' on' : ''}" data-act="sleep" aria-label="${sl.label}"><span data-sleep>${sl.html}</span><small>Sleep</small></button>
-      </div>
+  return `<div class="seek">
+      <input type="range" id="seek" min="0" max="${Math.round(cur.duration) || 1}" step="1" value="0" aria-label="Position in chapter">
+      <div class="times"><span id="t-el">0:00</span><span id="t-rem">-0:00</span></div>
     </div>
-  </div>`;
+    <div class="controls">
+      <button class="txt-btn" data-act="speed" aria-label="Playback speed ${rate} times. Change speed">${rate}×</button>
+      <button class="icon-btn" data-act="prev" aria-label="Start of chapter, then previous chapter">${I.prev}</button>
+      <button class="icon-btn skip-btn" data-act="back" aria-label="Back 15 seconds">${I.back}<small>15</small></button>
+      <button class="play-btn lg" data-act="toggle" aria-label="${cur.paused ? 'Play' : 'Pause'}">${cur.paused ? I.play : I.pause}</button>
+      <button class="icon-btn skip-btn" data-act="fwd" aria-label="Forward 30 seconds">${I.fwd}<small>30</small></button>
+      <button class="icon-btn" data-act="next" aria-label="End of chapter, then next chapter">${I.next}</button>
+      <button class="txt-btn sleep-btn${cur.sleep ? ' on' : ''}" data-act="sleep" aria-label="${sl.label}"><span data-sleep>${sl.html}</span><small>Sleep</small></button>
+    </div>`;
 }
 
 let lastSleepPaint = 0;
@@ -516,9 +495,10 @@ function onTick() {
   if (bl) bl.textContent = `${fmtTime(d - t)} left`;
   if (cur.sleep?.mode === 'time' && performance.now() - lastSleepPaint > 5000) {
     lastSleepPaint = performance.now();
-    const b = dock.querySelector('[data-sleep]');
+    const b = $('[data-sleep]');
     if (b) { const s = sleepLabel(cur.sleep); b.innerHTML = s.html; b.parentElement.setAttribute('aria-label', s.label); }
   }
+  full.tick(t);
   // Continue card
   const left = main.querySelector('[data-c-left]');
   if (left) {
@@ -566,8 +546,9 @@ function onDockClick(e) {
   if (!b) return;
   const cur = player.current();
   switch (b.dataset.act) {
-    case 'expand': setExpanded(true); break;
-    case 'collapse': setExpanded(false); break;
+    case 'expand': full.open(); break;
+    case 'words': full.open(b.dataset.go); break;
+    case 'collapse': full.close(); break;
     case 'toggle': player.toggle(); break;
     case 'prev': player.toStart(); break;
     case 'next': player.toEnd(); break;
@@ -597,15 +578,31 @@ function onMainClick(e) {
   const i = Number(b.dataset.i);
   switch (b.dataset.act) {
     case 'toggle': player.toggle(); break;
-    case 'install': install.prompt(); break;
+    case 'install':
+      if (install.mode() === 'ios-hint') openNote('Install Listen', "Tap your browser's Share button, then Add to Home Screen.");
+      else install.prompt();
+      break;
     case 'share-app':
       share({ title: 'DayaWeb Listen', text: 'Free public-domain audiobooks. No sign-up.', url: `${location.origin}/` });
       break;
     case 'share-book':
-      if (bk) share({ title: bk.title, text: `${bk.title} by ${bk.author}: listen free, no sign-up.`, url: `${location.origin}/#/book/${bk.slug}` });
+      if (bk) share({ title: bk.title, text: `${bk.title} by ${bk.author}: listen free, no sign-up.`, url: `${location.origin}/book/${bk.slug}` });
       break;
-    case 'play': if (bk) player.playChapter(bk, i); break;
+    case 'play': { // start the chapter and show it full screen
+      if (!bk) break;
+      const cur = player.current();
+      if (cur.book !== bk || cur.index !== i) player.load(bk, i); else if (cur.paused) player.play();
+      full.open();
+      break;
+    }
     case 'menu': if (bk) chapterMenu(bk, i); break;
+    case 'extra': {
+      if (!bk) break;
+      const cur = player.current();
+      if (cur.book !== bk || cur.index !== i) player.load(bk, i, { autoplay: false });
+      full.open(b.dataset.go);
+      break;
+    }
     case 'listen-app': if (bk) openListenSheet(lib, bk); break;
     case 'download': {
       if (!bk) break;
@@ -660,6 +657,7 @@ function wireLongPress() {
 
 function onKey(e) {
   if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { full.close(); return; }
   const tag = (e.target.tagName || '').toLowerCase();
   if (['input', 'textarea', 'select', 'button', 'a'].includes(tag) || document.querySelector('dialog[open]')) return;
   if (!player.current().loaded) return;

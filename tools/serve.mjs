@@ -28,6 +28,7 @@ function resolve(urlPath) {
     if (p.startsWith('/feeds/')) return path.join(SAMPLE, 'feeds', p.slice(7));
     if (p.startsWith('/dev-audio/')) return path.join(SAMPLE, 'media', p.slice(11));
   }
+  if (/^\/book\/[a-z0-9-]+$/.test(p)) return path.join(SITE, `${p}.html`); // as Cloudflare does
   return path.join(SITE, p === '/' ? 'index.html' : p);
 }
 

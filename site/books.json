@@ -6,10 +6,9 @@
   },
   "comingSoon": [
     {
-      "slug": "dynamic-administration",
-      "title": "Dynamic Administration",
-      "author": "Mary Parker Follett",
-      "cover": "/img/dynamic-administration.jpg"
+      "slug": "collected-management-texts",
+      "title": "Collected Management Texts",
+      "author": "Mary Parker Follett"
     }
   ],
   "books": [
@@ -424,7 +423,9 @@
           "file": "creative-experience/00.mp3",
           "duration": 1195,
           "bytes": 9635197,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/00.json",
+          "summary": true
         },
         {
           "number": 1,
@@ -434,7 +435,9 @@
           "file": "creative-experience/01.mp3",
           "duration": 3080,
           "bytes": 24721699,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/01.json",
+          "summary": true
         },
         {
           "number": 2,
@@ -444,7 +447,9 @@
           "file": "creative-experience/02.mp3",
           "duration": 2481,
           "bytes": 19925205,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/02.json",
+          "summary": true
         },
         {
           "number": 3,
@@ -454,7 +459,9 @@
           "file": "creative-experience/03.mp3",
           "duration": 2976,
           "bytes": 23883488,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/03.json",
+          "summary": true
         },
         {
           "number": 4,
@@ -464,7 +471,9 @@
           "file": "creative-experience/04.mp3",
           "duration": 1465,
           "bytes": 11800082,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/04.json",
+          "summary": true
         },
         {
           "number": 5,
@@ -474,7 +483,9 @@
           "file": "creative-experience/05.mp3",
           "duration": 3029,
           "bytes": 24307509,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/05.json",
+          "summary": true
         },
         {
           "number": 6,
@@ -483,7 +494,9 @@
           "file": "creative-experience/06.mp3",
           "duration": 1738,
           "bytes": 13979920,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/06.json",
+          "summary": true
         },
         {
           "number": 7,
@@ -492,7 +505,9 @@
           "file": "creative-experience/07.mp3",
           "duration": 1191,
           "bytes": 9604510,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/07.json",
+          "summary": true
         },
         {
           "number": 8,
@@ -502,7 +517,9 @@
           "file": "creative-experience/08.mp3",
           "duration": 1239,
           "bytes": 9989683,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/08.json",
+          "summary": true
         },
         {
           "number": 9,
@@ -511,7 +528,9 @@
           "file": "creative-experience/09.mp3",
           "duration": 2534,
           "bytes": 20348767,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/09.json",
+          "summary": true
         },
         {
           "number": 10,
@@ -521,7 +540,9 @@
           "file": "creative-experience/10.mp3",
           "duration": 1681,
           "bytes": 13527062,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/10.json",
+          "summary": true
         },
         {
           "number": 11,
@@ -530,7 +551,9 @@
           "file": "creative-experience/11.mp3",
           "duration": 1554,
           "bytes": 12512733,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/11.json",
+          "summary": true
         },
         {
           "number": 12,
@@ -539,7 +562,9 @@
           "file": "creative-experience/12.mp3",
           "duration": 2264,
           "bytes": 18186458,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/12.json",
+          "summary": true
         },
         {
           "number": 13,
@@ -549,7 +574,9 @@
           "file": "creative-experience/13.mp3",
           "duration": 2671,
           "bytes": 21442187,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/13.json",
+          "summary": true
         },
         {
           "number": 14,
@@ -558,7 +585,9 @@
           "file": "creative-experience/14.mp3",
           "duration": 1701,
           "bytes": 13684440,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/14.json",
+          "summary": true
         },
         {
           "number": 15,
@@ -567,7 +596,9 @@
           "file": "creative-experience/15.mp3",
           "duration": 1182,
           "bytes": 9535136,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/15.json",
+          "summary": true
         },
         {
           "number": 16,
@@ -576,7 +607,9 @@
           "file": "creative-experience/16.mp3",
           "duration": 1247,
           "bytes": 10054435,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/16.json",
+          "summary": true
         },
         {
           "number": 17,
@@ -585,7 +618,9 @@
           "file": "creative-experience/17.mp3",
           "duration": 517,
           "bytes": 4215355,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/17.json",
+          "summary": true
         },
         {
           "number": 18,
@@ -595,7 +630,9 @@
           "file": "creative-experience/18.mp3",
           "duration": 445,
           "bytes": 3639609,
-          "titleSource": "manual"
+          "titleSource": "manual",
+          "extras": "texts/creative-experience/18.json",
+          "summary": true
         }
       ],
       "zip": null,

@@ -55,6 +55,7 @@ export async function download(bk, urlFor, onProgress) {
         onProgress({ done, total: chs.length, current: size ? Math.min(1, got / size) : 0 });
       }
       const blob = new Blob(parts, { type });
+      await cache.delete(url, { ignoreSearch: true }); // drop an older version of this recording
       await cache.put(url, new Response(blob, { headers: { 'Content-Type': type, 'Content-Length': String(blob.size), 'Accept-Ranges': 'bytes' } }));
       done++;
       onProgress({ done, total: chs.length, current: 0 });
@@ -68,5 +69,5 @@ export async function remove(bk, urlFor) {
   if (!supported()) return;
   cancel(bk.slug);
   const cache = await caches.open(AUDIO_CACHE);
-  await Promise.all(playable(bk).map((c) => cache.delete(urlFor(c.file))));
+  await Promise.all(playable(bk).map((c) => cache.delete(urlFor(c.file), { ignoreSearch: true })));
 }

@@ -210,9 +210,13 @@ if (flag('--write')) {
   const e = entry();
   const i = lib.books.findIndex((b) => b.slug === cfg.slug);
   if (i >= 0 && lib.books[i].added) e.added = lib.books[i].added;
+  for (const c of e.chapters) { // keep the read-along text when a book is loaded again
+    const old = lib.books[i]?.chapters.find((x) => x.number === c.number);
+    if (old?.extras) Object.assign(c, { extras: old.extras, summary: old.summary });
+  }
   if (i >= 0) lib.books[i] = e; else lib.books.push(e);
   fs.writeFileSync(libFile, JSON.stringify(lib, null, 2) + '\n');
-  execFileSync(process.execPath, [path.join(root, 'tools', 'build-feeds.mjs')], { stdio: 'inherit' });
+  for (const t of ['build-feeds.mjs', 'build-pages.mjs']) execFileSync(process.execPath, [path.join(root, 'tools', t)], { stdio: 'inherit' });
 }
 
 if (!flag('--encode') && !flag('--upload') && !flag('--write')) console.log('\nDry run: nothing changed.');
