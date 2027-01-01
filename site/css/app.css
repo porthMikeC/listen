@@ -121,7 +121,8 @@ main { max-width: 1120px; margin: 0 auto; padding: calc(env(safe-area-inset-top,
 .card .dl-flag { position: absolute; top: 8px; right: 8px; background: rgba(47,47,47,.88); color: var(--text); font-size: 12px; border-radius: 999px; padding: 3px 8px; }
 .card-title { display: block; font-family: var(--serif); font-size: 17px; margin-top: 10px; line-height: 1.25; }
 .card-meta { display: block; font-size: 14px; color: var(--muted); }
-.card:hover .card-title { text-decoration: underline; text-decoration-color: var(--accent); }
+.card.soon b { color: var(--accent); font-weight: 600; display: block; }
+.card:not(.soon):hover .card-title { text-decoration: underline; text-decoration-color: var(--accent); }
 
 .empty {
   border: 1px dashed var(--line); border-radius: var(--radius); padding: 32px 20px; text-align: center; color: var(--muted);

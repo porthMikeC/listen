@@ -87,6 +87,7 @@ const badgeUrl = (bk) => player.audioUrl(bk.badge);
 function renderLibrary() {
   document.title = 'DayaWeb Listen';
   const books = lib.books;
+  const soon = (lib.comingSoon || []).filter((s) => !findBook(s.slug)); // drops out once the book is loaded
   main.innerHTML = `
     <header class="lib-head">
       <img class="logo" src="/img/logo.png" alt="" width="96" height="96">
@@ -103,7 +104,7 @@ function renderLibrary() {
       ${lib.failed
         ? `<div class="empty"><h3>Couldn't load the library</h3><p>Check your connection, then reload the page.</p></div>`
         : books.length
-          ? `<ul class="grid">${books.map(bookCard).join('')}</ul>`
+          ? `<ul class="grid">${books.map(bookCard).join('')}${soon.map(soonCard).join('')}</ul>`
           : `<div class="empty"><h3>No books yet</h3><p>The first audiobook is being prepared. Please check back soon.</p></div>`}
     </section>
     <footer class="site-foot">
@@ -131,6 +132,15 @@ function bookCard(bk) {
     <span class="card-meta">${esc(bk.author)} · ${esc(bk.year)}</span>
     ${p > 0 ? `<span class="visually-hidden">${p}% listened</span>` : ''}
   </a></li>`;
+}
+
+/** A cover for a book that isn't ready yet: nothing to open. */
+function soonCard(s) {
+  return `<li><div class="card soon">
+    <span class="badge-wrap"><img src="${esc(s.cover)}" alt="" loading="lazy" width="300" height="300"></span>
+    <span class="card-title">${esc(s.title)}</span>
+    <span class="card-meta">${esc(s.author)} <b>Coming soon</b></span>
+  </div></li>`;
 }
 
 function refreshContinue() {

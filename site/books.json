@@ -4,6 +4,14 @@
     "audioBase": "https://audio.dayaweb.org/",
     "statsBase": null
   },
+  "comingSoon": [
+    {
+      "slug": "dynamic-administration",
+      "title": "Dynamic Administration",
+      "author": "Mary Parker Follett",
+      "cover": "/img/dynamic-administration.jpg"
+    }
+  ],
   "books": [
     {
       "slug": "the-new-state",
