@@ -465,9 +465,7 @@ function sleepLabel(sleep) {
 }
 
 function fullPlayer(cur) {
-  const { book: bk, chapter: ch, index } = cur;
-  const playable = bk.chapters.filter((c) => c.file).length;
-  const pos = bk.chapters.filter((c, i) => c.file && i <= index).length;
+  const { book: bk, chapter: ch } = cur;
   const sl = sleepLabel(cur.sleep);
   const rate = String(cur.rate);
   return `<div class="player full" role="region" aria-label="Player">
@@ -485,11 +483,11 @@ function fullPlayer(cur) {
       </div>
       <div class="controls">
         <button class="txt-btn" data-act="speed" aria-label="Playback speed ${rate} times. Change speed">${rate}×</button>
-        <button class="icon-btn" data-act="prev" aria-label="Previous chapter" ${pos <= 1 ? 'disabled' : ''}>${I.prev}</button>
+        <button class="icon-btn" data-act="prev" aria-label="Start of chapter, then previous chapter">${I.prev}</button>
         <button class="icon-btn skip-btn" data-act="back" aria-label="Back 15 seconds">${I.back}<small>15</small></button>
         <button class="play-btn lg" data-act="toggle" aria-label="${cur.paused ? 'Play' : 'Pause'}">${cur.paused ? I.play : I.pause}</button>
         <button class="icon-btn skip-btn" data-act="fwd" aria-label="Forward 30 seconds">${I.fwd}<small>30</small></button>
-        <button class="icon-btn" data-act="next" aria-label="Next chapter" ${pos >= playable ? 'disabled' : ''}>${I.next}</button>
+        <button class="icon-btn" data-act="next" aria-label="End of chapter, then next chapter">${I.next}</button>
         <button class="txt-btn sleep-btn${cur.sleep ? ' on' : ''}" data-act="sleep" aria-label="${sl.label}"><span data-sleep>${sl.html}</span><small>Sleep</small></button>
       </div>
     </div>
@@ -571,8 +569,8 @@ function onDockClick(e) {
     case 'expand': setExpanded(true); break;
     case 'collapse': setExpanded(false); break;
     case 'toggle': player.toggle(); break;
-    case 'prev': player.prev(); break;
-    case 'next': player.next(); break;
+    case 'prev': player.toStart(); break;
+    case 'next': player.toEnd(); break;
     case 'back': player.skip(-15); break;
     case 'fwd': player.skip(30); break;
     case 'speed': openSpeed(cur.rate, player.setSpeed); break;

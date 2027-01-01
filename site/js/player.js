@@ -7,6 +7,7 @@ import { chapterName } from './util.js';
 const STARTED_AFTER = 5;     // seconds played before a chapter counts as started
 const FINISH_WINDOW = 15;    // reaching the last 15 s by playing through = finished
 const HEARD_SHARE = 0.8;     // and at least 80% of it actually heard, so skipping to the end does not count
+const EDGE = 3;              // within 3 s of either end, the start/end buttons change chapter
 const PLAY_AFTER = 30;       // seconds in one sitting that count as a "play"
 
 const audio = document.createElement('audio');
@@ -85,6 +86,7 @@ export function load(b, i, { autoplay = true, position = null } = {}) {
   const cs = store.chapter(b.slug, ch.number);
   let pos = position ?? cs.pos ?? 0;
   if (position == null && cs.status === 'finished' && pos >= (ch.duration || 0) - FINISH_WINDOW) pos = 0;
+  if (position == null && ch.duration && pos >= ch.duration - EDGE) pos = 0; // left at the very end: start again
   pendingSeek = pos > 1 ? pos : null;
   lastT = pos;
   sitting = 0;
@@ -135,6 +137,20 @@ export function prev() {
   const n = nextPlayable(idx, -1);
   if (n >= 0) load(bk, n, { autoplay: true });
   else seekTo(0);
+}
+
+/** Player buttons: go to the start or end of this chapter; already there, change chapter. */
+export function toStart() {
+  if (!bk) return;
+  if (current().time > EDGE) seekTo(0);
+  else prev();
+}
+export function toEnd() {
+  if (!bk) return;
+  const d = duration();
+  if (!d || current().time >= d - EDGE) return next();
+  pause(); // otherwise it would run straight on into the next chapter
+  seekTo(d);
 }
 
 function applyRate() {
