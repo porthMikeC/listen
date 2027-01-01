@@ -1,5 +1,5 @@
 // Listen: library and book pages, the player dock, downloads.
-import { $, $$, esc, fmtTime, fmtLong, fmtBytes, plural, chapterLabel, chapterName, chapterLine, toast, device, share } from './util.js';
+import { $, esc, fmtTime, fmtLong, fmtBytes, plural, setHeadings, chapterLabel, chapterName, chapterLine, toast, device, share } from './util.js';
 import { I } from './icons.js';
 import * as store from './store.js';
 import * as stats from './stats.js';
@@ -12,9 +12,9 @@ const main = $('#main');
 const dock = $('#dock');
 let lib = { site: {}, books: [] };
 let route = { name: 'library' };
-const filters = {};   // slug -> 'all' | 'progress' | 'finished' | 'unplayed'
 const dl = {};        // slug -> { saved, total, busy, current, error }
 let dragging = false; // user is dragging the seek bar
+let expanded = false; // full player open on a book page
 
 install.registerServiceWorker();
 boot();
@@ -29,6 +29,7 @@ async function boot() {
   }
   lib.site ||= {};
   lib.books = (lib.books || []).filter((b) => !b.hidden);
+  lib.books.forEach(setHeadings);
   stats.init(lib.site);
   player.init(lib);
 
@@ -61,6 +62,9 @@ function parseRoute() {
 
 function navigate(moveFocus) {
   route = parseRoute();
+  expanded = false;
+  // Tint the phone's own bars to match the page: navy library header, charcoal book pages.
+  $('meta[name="theme-color"]').content = route.name === 'book' ? '#2f2f2f' : '#1e2752';
   if (route.name === 'book') {
     const bk = findBook(route.slug);
     if (bk) renderBook(bk); else renderNotFound();
@@ -171,7 +175,6 @@ function renderNotFound() {
 
 function renderBook(bk) {
   document.title = `${bk.title} · DayaWeb Listen`;
-  filters[bk.slug] ||= 'all';
   const count = bk.chapters.length;
   const total = bk.chapters.reduce((t, c) => t + (c.duration || 0), 0);
   const dev = device();
@@ -195,12 +198,11 @@ function renderBook(bk) {
         <div class="overall" id="overall"></div>
         <div class="actions">
           <button class="btn" id="dl-btn" data-act="download">${I.download} Download for offline</button>
-          <button class="btn" data-act="listen-app">${I.podcast} Listen in your app</button>
+          <button class="btn" data-act="listen-app">${I.podcast} Open in podcast app</button>
         </div>
         <div class="dl-status" id="dl-status" aria-live="polite"></div>
       </div>
       <div class="book-main">
-        <div class="chips" id="chips" role="group" aria-label="Show chapters"></div>
         <div id="chlist"></div>
         <section class="about" aria-labelledby="about-h">
           <h2 id="about-h">About this book</h2>
@@ -209,7 +211,7 @@ function renderBook(bk) {
           ${bk.source ? `<p>Text source: <a href="${esc(bk.source)}" rel="noopener">${esc(bk.sourceLabel || new URL(bk.source).hostname)}</a>.</p>` : ''}
           <p>Narration: ${esc(bk.narration || 'AI-generated')}. The voice is synthetic, not a human reader.</p>
           <h3>Listening in the car</h3>
-          <p>This web app can't appear in CarPlay or Android Auto. For the car, choose <em>Listen in your app</em> above: podcast apps work with both. Or download the files below and play them from your phone.</p>
+          <p>This web app can't appear in CarPlay or Android Auto. For the car, choose <em>Open in podcast app</em> above: podcast apps work with both. Or download the files below and play them from your phone.</p>
           <h3>Files</h3>
           <ul>
             ${bk.zip ? `<li><a href="${esc(player.audioUrl(bk.zip))}" download>Whole book as a ZIP of MP3s${bk.zipBytes ? ` (${fmtBytes(bk.zipBytes)})` : ''}</a></li>` : ''}
@@ -237,7 +239,6 @@ function refreshBook() {
   const bk = currentBook();
   if (!bk || !$('#chlist')) return;
   renderOverall(bk);
-  renderChips(bk);
   renderList(bk);
 }
 
@@ -248,60 +249,33 @@ function renderOverall(bk) {
     const f = store.fraction(store.chapter(bk.slug, ch.number), ch.duration);
     return `<span class="seg" data-seg="${ch.number}"><i style="width:${(f * 100).toFixed(1)}%"></i></span>`;
   }).join('');
-  const text = `${s.finished} of ${s.count} finished${s.started ? ` · ${s.started} in progress` : ''}`;
+  const left = bk.chapters.reduce((t, c) => t + (c.duration || 0), 0) * (1 - s.fraction);
+  const text = `${s.finished} of ${s.count} finished${s.finished < s.count ? ` · ${fmtLong(left)} left` : ''}`;
   $('#overall').innerHTML = `<p class="overall-text">${text}</p>
     <div class="segs" role="img" aria-label="${esc(text)}">${segs}</div>`;
 }
 
-function renderChips(bk) {
-  const counts = { all: bk.chapters.length, progress: 0, finished: 0, unplayed: 0 };
-  for (const ch of bk.chapters) {
-    const st = store.chapter(bk.slug, ch.number).status;
-    if (st === 'started') counts.progress++;
-    else if (st === 'finished') counts.finished++;
-    else counts.unplayed++;
-  }
-  const f = filters[bk.slug];
-  const chip = (key, label) =>
-    `<button class="chip" data-act="filter" data-f="${key}" aria-pressed="${f === key}">${label}<span class="n">${counts[key]}</span></button>`;
-  $('#chips').innerHTML = chip('all', 'All') + chip('progress', 'In progress') + chip('finished', 'Done') + chip('unplayed', 'New');
-}
-
 function renderList(bk) {
-  const f = filters[bk.slug];
   const cur = player.current();
-  const rows = bk.chapters.map((ch, i) => ({ ch, i, c: store.chapter(bk.slug, ch.number) }));
   let html = '';
-  if (f === 'all') {
-    // Group consecutive chapters by part. Chapters with no part (introduction,
-    // appendix) sit in their own unheaded group.
-    let key;
-    rows.forEach((r, n) => {
-      const k = r.ch.part ?? null;
-      if (n === 0 || k !== key) {
-        if (n > 0) html += '</ul>';
-        if (k != null) {
-          const p = (bk.parts || []).find((x) => x.id === k);
-          const named = p && p.title && p.title !== `Part ${k}`;
-          html += `<h2 class="part-h">Part ${esc(k)}${named ? `<span>${esc(p.title)}</span>` : ''}</h2>`;
-        }
-        html += '<ul class="ch-list">';
-        key = k;
+  // Group consecutive chapters by part. Chapters with no part (introduction,
+  // appendix) sit in their own unheaded group.
+  let key;
+  bk.chapters.forEach((ch, i) => {
+    const k = ch.part ?? null;
+    if (i === 0 || k !== key) {
+      if (i > 0) html += '</ul>';
+      if (k != null) {
+        const p = (bk.parts || []).find((x) => x.id === k);
+        const named = p && p.title && p.title !== `Part ${k}`;
+        html += `<h2 class="part-h">Part ${esc(k)}${named ? `<span>${esc(p.title)}</span>` : ''}</h2>`;
       }
-      html += row(bk, r, cur);
-    });
-    if (rows.length) html += '</ul>';
-  } else {
-    const want = { progress: 'started', finished: 'finished', unplayed: 'unplayed' }[f];
-    const list = rows.filter((r) => r.c.status === want);
-    if (f === 'progress') list.sort((a, b) => (b.c.updated || 0) - (a.c.updated || 0));
-    const empty = {
-      progress: 'No chapters in progress. Chapters you start but don’t finish show here, most recent first.',
-      finished: 'No finished chapters yet.',
-      unplayed: 'Every chapter has been started.',
-    }[f];
-    html = list.length ? `<ul class="ch-list">${list.map((r) => row(bk, r, cur)).join('')}</ul>` : `<p class="no-match">${empty}</p>`;
-  }
+      html += '<ul class="ch-list">';
+      key = k;
+    }
+    html += row(bk, { ch, i, c: store.chapter(bk.slug, ch.number) }, cur);
+  });
+  if (bk.chapters.length) html += '</ul>';
   $('#chlist').innerHTML = html;
 }
 
@@ -312,9 +286,9 @@ function row(bk, { ch, i, c }, cur) {
   const showLeft = !missing && (c.status === 'started' || (isCur && pos > 0 && c.status !== 'finished'));
   let cls = '', icon = esc(chapterLabel(ch)), said = 'Not started';
   if (missing) { cls = 'is-missing'; said = 'Audio coming soon'; }
-  else if (isCur) { cls = 'is-current' + (cur.paused ? '' : ' playing'); icon = I.bars; said = cur.paused ? 'Current chapter, paused' : 'Now playing'; }
+  else if (isCur) { cls = 'is-current' + (cur.paused ? '' : ' playing'); said = cur.paused ? 'Current chapter, paused' : 'Now playing'; }
   else if (c.status === 'finished') { cls = 'is-finished'; icon = I.tick; said = 'Finished'; }
-  else if (c.status === 'started') { cls = 'is-started'; icon = I.half; said = 'In progress'; }
+  else if (c.status === 'started') { cls = 'is-started'; said = 'In progress'; }
   const dur = missing ? 'Coming soon' : showLeft ? `${fmtTime((ch.duration || 0) - pos)} left` : fmtTime(ch.duration);
   const pct = ch.duration ? Math.min(100, (pos / ch.duration) * 100) : 0;
   return `<li class="ch ${cls}" data-i="${i}">
@@ -322,11 +296,12 @@ function row(bk, { ch, i, c }, cur) {
       <span class="ch-icon">${icon}</span>
       <span class="ch-text">
         <span class="visually-hidden">${esc(chapterName(ch))}: </span>
-        <span class="ch-title">${esc(ch.title)}</span>
-        ${ch.subtitle ? `<span class="ch-sub">${esc(ch.subtitle)}</span>` : ''}
+        <span class="ch-title">${esc(ch.head)}</span>
+        ${ch.sub ? `<span class="ch-sub">${esc(ch.sub)}</span>` : ''}
         ${showLeft ? `<span class="ch-bar"><i style="width:${pct.toFixed(1)}%"></i></span>` : ''}
         <span class="visually-hidden">. ${said}.</span>
       </span>
+      ${isCur ? I.bars : ''}
       <span class="ch-dur">${dur}</span>
     </button>
     <button class="ch-more" data-act="menu" data-i="${i}" aria-label="Options for ${esc(chapterName(ch))}">${I.more}</button>
@@ -341,7 +316,7 @@ function refreshRowsState() {
   if (cur.book !== bk) return;
   const li = main.querySelector(`.ch[data-i="${cur.index}"]`);
   if (li) li.classList.toggle('playing', !cur.paused);
-  if (!li && filters[bk.slug] === 'all') renderList(bk);
+  if (!li) renderList(bk);
   refreshContinue();
 }
 
@@ -426,7 +401,7 @@ function renderDock() {
   const cur = player.current();
   if (!cur.loaded) { dock.innerHTML = ''; return; }
   const onItsPage = route.name === 'book' && route.slug === cur.book.slug;
-  dock.innerHTML = onItsPage ? fullPlayer(cur) : miniPlayer(cur);
+  dock.innerHTML = !onItsPage ? miniPlayer(cur) : expanded ? fullPlayer(cur) : barPlayer(cur);
   onTick();
 }
 
@@ -447,6 +422,31 @@ function miniPlayer(cur) {
   </div>`;
 }
 
+/** Thin bar on the book's own page. Tapping it opens the full controls. */
+function barPlayer(cur) {
+  const { chapter: ch } = cur;
+  const name = chapterName(ch);
+  return `<div class="player mini-wrap" role="region" aria-label="Player">
+    <span class="mini-bar"><i data-mini-bar></i></span>
+    <div class="mini">
+      <button class="bar-open" data-act="expand" aria-expanded="false" aria-label="Open player: ${esc(chapterLine(ch))}">
+        ${I.chevronUp}
+        <span class="bar-text">
+          <span class="m-title">${esc(ch.head)}</span>
+          <span class="m-sub">${name === ch.head ? '' : `${esc(name)} · `}<span data-bar-left></span></span>
+        </span>
+      </button>
+      <button class="play-btn" data-act="toggle" aria-label="${cur.paused ? 'Play' : 'Pause'}">${cur.paused ? I.play : I.pause}</button>
+    </div>
+  </div>`;
+}
+
+function setExpanded(on) {
+  expanded = on;
+  renderDock();
+  dock.querySelector(on ? '[data-act="collapse"]' : '[data-act="expand"]')?.focus({ preventScroll: true });
+}
+
 function sleepLabel(sleep) {
   if (!sleep) return { html: I.moon, label: 'Sleep timer: off' };
   if (sleep.mode === 'end') return { html: 'End', label: 'Sleep timer: end of chapter' };
@@ -460,12 +460,14 @@ function fullPlayer(cur) {
   const pos = bk.chapters.filter((c, i) => c.file && i <= index).length;
   const sl = sleepLabel(cur.sleep);
   const rate = String(cur.rate);
-  const numbered = bk.chapters.filter((c) => !c.label && c.number > 0).length;
   return `<div class="player full" role="region" aria-label="Player">
     <div class="full-in">
       <div class="np-wrap">
-        <p class="np">Now playing · ${esc(chapterName(ch))}${!ch.label && ch.number > 0 ? ` of ${numbered}` : ''}</p>
-        <p class="np-title">${esc(ch.title)}</p>
+        <div>
+          <p class="np">${esc(bk.title)}</p>
+          <p class="np-title">${esc(chapterLine(ch))}</p>
+        </div>
+        <button class="icon-btn" data-act="collapse" aria-expanded="true" aria-label="Close full player">${I.chevronDown}</button>
       </div>
       <div class="seek">
         <input type="range" id="seek" min="0" max="${Math.round(cur.duration) || 1}" step="1" value="0" aria-label="Position in chapter">
@@ -478,7 +480,7 @@ function fullPlayer(cur) {
         <button class="play-btn lg" data-act="toggle" aria-label="${cur.paused ? 'Play' : 'Pause'}">${cur.paused ? I.play : I.pause}</button>
         <button class="icon-btn skip-btn" data-act="fwd" aria-label="Forward 30 seconds">${I.fwd}<small>30</small></button>
         <button class="icon-btn" data-act="next" aria-label="Next chapter" ${pos >= playable ? 'disabled' : ''}>${I.next}</button>
-        <button class="txt-btn${cur.sleep ? ' on' : ''}" data-act="sleep" data-sleep aria-label="${sl.label}">${sl.html}</button>
+        <button class="txt-btn sleep-btn${cur.sleep ? ' on' : ''}" data-act="sleep" aria-label="${sl.label}"><span data-sleep>${sl.html}</span><small>Sleep</small></button>
       </div>
     </div>
   </div>`;
@@ -502,10 +504,12 @@ function onTick() {
   }
   const mb = dock.querySelector('[data-mini-bar]');
   if (mb) mb.style.width = pct + '%';
+  const bl = dock.querySelector('[data-bar-left]');
+  if (bl) bl.textContent = `${fmtTime(d - t)} left`;
   if (cur.sleep?.mode === 'time' && performance.now() - lastSleepPaint > 5000) {
     lastSleepPaint = performance.now();
     const b = dock.querySelector('[data-sleep]');
-    if (b) { const s = sleepLabel(cur.sleep); b.innerHTML = s.html; b.setAttribute('aria-label', s.label); }
+    if (b) { const s = sleepLabel(cur.sleep); b.innerHTML = s.html; b.parentElement.setAttribute('aria-label', s.label); }
   }
   // Continue card
   const left = main.querySelector('[data-c-left]');
@@ -554,6 +558,8 @@ function onDockClick(e) {
   if (!b) return;
   const cur = player.current();
   switch (b.dataset.act) {
+    case 'expand': setExpanded(true); break;
+    case 'collapse': setExpanded(false); break;
     case 'toggle': player.toggle(); break;
     case 'prev': player.prev(); break;
     case 'next': player.next(); break;
@@ -592,7 +598,6 @@ function onMainClick(e) {
       break;
     case 'play': if (bk) player.playChapter(bk, i); break;
     case 'menu': if (bk) chapterMenu(bk, i); break;
-    case 'filter': if (bk) { filters[bk.slug] = b.dataset.f; renderChips(bk); renderList(bk); } break;
     case 'listen-app': if (bk) openListenSheet(lib, bk); break;
     case 'download': {
       if (!bk) break;

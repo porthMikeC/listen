@@ -46,10 +46,21 @@ export function chapterName(ch) {
   return ch.number === 0 ? 'Introduction' : `Chapter ${ch.number}`;
 }
 
+/** Chapters that share a title lead with their subtitle, which is what tells them apart. */
+export function setHeadings(bk) {
+  const seen = {};
+  for (const ch of bk.chapters) seen[ch.title] = (seen[ch.title] || 0) + 1;
+  for (const ch of bk.chapters) {
+    const swap = ch.subtitle && seen[ch.title] > 1;
+    ch.head = swap ? ch.subtitle : ch.title;
+    ch.sub = swap ? ch.title : ch.subtitle;
+  }
+}
+
 /** "Chapter 8 · Who Is the Free Man?", without repeating "Introduction · Introduction". */
 export function chapterLine(ch) {
   const n = chapterName(ch);
-  return n === ch.title ? ch.title : `${n} · ${ch.title}`;
+  return n === ch.head ? n : `${n} · ${ch.head}`;
 }
 
 let toastTimer;

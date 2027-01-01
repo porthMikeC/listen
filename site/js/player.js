@@ -253,7 +253,7 @@ function setMetadata() {
   const ch = bk.chapters[idx];
   try {
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: ch.title,
+      title: ch.head,
       artist: bk.author,
       album: `${bk.title} · ${chapterName(ch)}`,
       artwork: [{ src: audioUrl(bk.badge), sizes: '1400x1400', type: 'image/png' }],

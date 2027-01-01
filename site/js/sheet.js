@@ -1,4 +1,4 @@
-// "Listen in your app" bottom sheet and the small option menus.
+// "Open in podcast app" bottom sheet and the small option menus.
 // Subscribe links differ between apps and platforms: test each one on real devices.
 import { esc, device, toast } from './util.js';
 import { I } from './icons.js';
@@ -43,7 +43,7 @@ export function openListenSheet(lib, bk) {
   dlg.innerHTML = `<div class="sheet-in">
     <div class="grabber" aria-hidden="true"></div>
     <button class="icon-btn sheet-close" data-close aria-label="Close">${I.close}</button>
-    <h2 id="sheet-title">Listen in your app</h2>
+    <h2 id="sheet-title">Open in podcast app</h2>
     <p class="sub">Choose an app. Each chapter arrives as an episode.</p>
     ${dev === 'desktop'
       ? `<img class="qr" src="${esc(qr)}" alt="QR code for the podcast feed of ${esc(bk.title)}" width="180" height="180">
