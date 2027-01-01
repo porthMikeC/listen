@@ -86,9 +86,10 @@ main { max-width: 1120px; margin: 0 auto; padding: calc(env(safe-area-inset-top,
 .share-app:hover { background: #2a3f6e; }
 .logo { width: 88px; height: 88px; flex: none; border-radius: 18px; background: #f7f7f6; }
 .lib-head h1 { font-family: inherit; font-weight: 400; font-size: 34px; line-height: 1.15; color: #fff; }
+.lib-head h1 small { display: block; font-size: 14px; margin-top: 2px; }
 .lib-head .brand { color: #ffd43b; text-decoration: none; }
 .lib-head .brand:hover { text-decoration: underline; text-underline-offset: 4px; }
-.lib-head .lede { color: #fff; line-height: 1.3; }
+.lib-head .lede { color: #fff; line-height: 1.3; margin-top: 12px; }
 .logo-sm { width: 28px; height: 28px; border-radius: 7px; background: #f7f7f6; margin-right: 6px; }
 .eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .lede { margin: 6px 0 0; color: var(--muted); }
